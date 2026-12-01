@@ -1,0 +1,44 @@
+# Registro de decisões
+
+Decisões que moldaram o projeto. O contexto geral vem primeiro, depois as decisões, da mais recente para a mais antiga.
+
+## Contexto geral: propósito do projeto e papel da IA
+
+**Por que este projeto existe:**
+
+- Aperfeiçoar minhas habilidades de programação e lógica, como estudante de Análise e Desenvolvimento de Sistemas.
+- Testar como é desenvolver em conjunto com uma IA (Claude).
+- Ser um projeto de portfólio, e o primeiro de uma série de apps mobile.
+
+**Como a IA participa:**
+
+- O desenvolvimento é fortemente influenciado pelo Claude, que guia as etapas, explica os conceitos e propõe soluções.
+- Eu leio, questiono e decido ativamente grande parte das coisas. As decisões deste arquivo mostram isso: várias saíram do que eu pedi ou contrariaram sugestões iniciais (descanso por hábito, arquivar em vez de excluir, abandonar o Kanban).
+- Registro isso de forma transparente porque faz parte do experimento.
+
+**Para quem o app é feito:**
+
+- Para mim, no meu dia a dia. Por isso muitas decisões priorizam as minhas necessidades, e não as de um público geral.
+- Exemplos: foco em constância sem cobrança, descanso configurável por hábito, dados só no celular (sem conta nem servidor) e testes no meu aparelho Android.
+
+**Consequências:**
+
+- Algumas escolhas podem não servir a todo mundo, e tudo bem: o objetivo é um app que eu realmente use.
+- Usar o app no dia a dia gera feedback real para melhorar o projeto.
+
+## 2026-12-01: sem Kanban, foco em documentação e commits
+
+**Contexto:** o projeto é pequeno e desenvolvido por uma pessoa só. O quadro Kanban do GitHub Projects exigia manter cartões e status, o que atrapalhava o ritmo de desenvolvimento.
+
+**Decisão:** não usar Kanban. O acompanhamento fica na documentação em `docs/`, em commits pequenos no padrão convencional e em branches curtas por tarefa.
+
+**Ordem das tarefas:** ESCOLHA UMA e apague a outra
+
+- guardada em `docs/roadmap.md`, com checklist;
+- sem lista separada: a seção "Status" do README mostra o que já funciona.
+
+**Consequências:**
+
+- Menos tempo gasto com gestão e mais com código.
+- O histórico do Git e os documentos passam a ser a fonte da verdade sobre o andamento.
+- Se o projeto crescer ou ganhar mais pessoas, vale reavaliar.
