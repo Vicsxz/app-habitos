@@ -32,10 +32,7 @@ Decisões que moldaram o projeto. O contexto geral vem primeiro, depois as decis
 
 **Decisão:** não usar Kanban. O acompanhamento fica na documentação em `docs/`, em commits pequenos no padrão convencional e em branches curtas por tarefa.
 
-**Ordem das tarefas:** ESCOLHA UMA e apague a outra
-
-- guardada em `docs/roadmap.md`, com checklist;
-- sem lista separada: a seção "Status" do README mostra o que já funciona.
+**Ordem das tarefas:** guardada em `docs/roadmap.md`, com checklist. Cada tarefa concluída é marcada no mesmo commit do merge, e a seção "Status" do README continua mostrando o que o app já faz.
 
 **Consequências:**
 
