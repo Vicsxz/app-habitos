@@ -45,7 +45,7 @@ Rascunhos de baixa fidelidade: mostram a organização das telas, não o visual 
 │ (D)(S)(T)(Q)(Q)(S)(S)        │
 │                              │
 │ [ Salvar ]                   │
-│ [ Excluir ]   (só na edição) │
+│ [ Arquivar ]  (só na edição) │
 └──────────────────────────────┘
 ```
 

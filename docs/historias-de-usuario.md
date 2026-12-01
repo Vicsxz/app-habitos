@@ -7,7 +7,7 @@ Princípio do app: incentivar a constância, sem pressão, culpa ou cobrança po
 1. Como usuário, quero **cadastrar um hábito**, para ter o que acompanhar.
 2. Como usuário, quero **ver os hábitos de hoje**, para saber o que falta fazer.
 3. Como usuário, quero **marcar e desmarcar um hábito como feito**, para registrar meu progresso e corrigir erros.
-4. Como usuário, quero **editar e excluir um hábito**, para manter minha lista atualizada.
+4. Como usuário, quero **editar e arquivar um hábito**, para manter minha lista atualizada sem perder o histórico.
 
 ## Extras
 
