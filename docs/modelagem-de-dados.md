@@ -6,29 +6,29 @@ Banco local (expo-sqlite). Configurações simples (nome do usuário, lembrete) 
 
 ### habitos
 
-| Campo | Tipo | Observação |
-|---|---|---|
-| id | INTEGER | chave primária |
-| nome | TEXT | obrigatório |
-| criado_em | TEXT | data 'AAAA-MM-DD' |
-| arquivado_em | TEXT | data 'AAAA-MM-DD'; vazio se o hábito está ativo |
+| Campo        | Tipo    | Observação                                      |
+| ------------ | ------- | ----------------------------------------------- |
+| id           | INTEGER | chave primária                                  |
+| nome         | TEXT    | obrigatório                                     |
+| criado_em    | TEXT    | data 'AAAA-MM-DD'                               |
+| arquivado_em | TEXT    | data 'AAAA-MM-DD'; vazio se o hábito está ativo |
 
 ### regras_descanso
 
-| Campo | Tipo | Observação |
-|---|---|---|
-| id | INTEGER | chave primária |
-| habito_id | INTEGER | aponta para habitos.id |
-| vigente_desde | TEXT | data 'AAAA-MM-DD' |
-| dias | TEXT | dias da semana de descanso, ex.: '0,6' (0 = domingo ... 6 = sábado) |
+| Campo         | Tipo    | Observação                                                          |
+| ------------- | ------- | ------------------------------------------------------------------- |
+| id            | INTEGER | chave primária                                                      |
+| habito_id     | INTEGER | aponta para habitos.id                                              |
+| vigente_desde | TEXT    | data 'AAAA-MM-DD'                                                   |
+| dias          | TEXT    | dias da semana de descanso, ex.: '0,6' (0 = domingo ... 6 = sábado) |
 
 ### registros
 
-| Campo | Tipo | Observação |
-|---|---|---|
-| id | INTEGER | chave primária |
+| Campo     | Tipo    | Observação             |
+| --------- | ------- | ---------------------- |
+| id        | INTEGER | chave primária         |
 | habito_id | INTEGER | aponta para habitos.id |
-| data | TEXT | data 'AAAA-MM-DD' |
+| data      | TEXT    | data 'AAAA-MM-DD'      |
 
 Restrição: único por (habito_id, data), para não marcar o mesmo dia duas vezes.
 
