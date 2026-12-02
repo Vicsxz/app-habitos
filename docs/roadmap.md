@@ -12,7 +12,7 @@ Ordem de execução. Cada item vira uma branch curta e commits pequenos.
 
 ## MVP
 
-- [ ] Banco de dados: conexão e criação das tabelas (`feat/banco-de-dados`)
+- [x] Banco de dados: conexão e criação das tabelas (`feat/banco-de-dados`)
 - [ ] Repository de hábitos: criar, listar ativos, editar e arquivar (`feat/repositorio-habitos`)
 - [ ] Repository de descanso e registros (`feat/repositorio-registros`)
 - [ ] Navegação com React Navigation (`feat/navegacao`)
