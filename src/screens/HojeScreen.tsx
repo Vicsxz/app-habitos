@@ -1,17 +1,80 @@
 import { useNavigation } from '@react-navigation/native';
-import { Button, StyleSheet, Text, View } from 'react-native';
+import { format } from 'date-fns';
+import { ptBR } from 'date-fns/locale';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+
+import { ItemHabito } from '../components/ItemHabito';
+import { useHabitosDeHoje } from '../hooks/useHabitosDeHoje';
 
 export function HojeScreen() {
   const navigation = useNavigation();
+  const { ativos, emDescanso, carregando, alternar } = useHabitosDeHoje();
+
+  const dataDeHoje = format(new Date(), "EEE, d 'de' MMM", { locale: ptBR });
+  const vazio = !carregando && ativos.length === 0 && emDescanso.length === 0;
 
   return (
     <View style={styles.container}>
-      <Text>Tela Hoje</Text>
-      <Button title="Novo hábito" onPress={() => navigation.navigate('FormularioHabito')} />
+      <ScrollView contentContainerStyle={styles.conteudo}>
+        <Text style={styles.data}>{dataDeHoje}</Text>
+
+        {vazio && (
+          <Text style={styles.aviso}>
+            Nenhum hábito por aqui ainda. Toque em + quando quiser criar o primeiro.
+          </Text>
+        )}
+
+        {ativos.map((habito) => (
+          <ItemHabito
+            key={habito.id}
+            nome={habito.nome}
+            feito={habito.feito}
+            aoAlternar={() => alternar(habito)}
+          />
+        ))}
+
+        {emDescanso.length > 0 && (
+          <View style={styles.secao}>
+            <Text style={styles.tituloSecao}>Em descanso hoje</Text>
+            {emDescanso.map((habito) => (
+              <Text key={habito.id} style={styles.descanso}>
+                · {habito.nome}
+              </Text>
+            ))}
+          </View>
+        )}
+      </ScrollView>
+
+      <Pressable
+        style={styles.fab}
+        onPress={() => navigation.navigate('FormularioHabito')}
+        accessibilityRole="button"
+        accessibilityLabel="Novo hábito"
+      >
+        <Text style={styles.textoFab}>+</Text>
+      </Pressable>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, alignItems: 'center', justifyContent: 'center' },
+  container: { flex: 1, backgroundColor: '#FFFFFF' },
+  conteudo: { padding: 24, paddingBottom: 120 },
+  data: { fontSize: 14, color: '#7B8794', marginBottom: 8 },
+  aviso: { fontSize: 16, color: '#52606D', marginTop: 16 },
+  secao: { marginTop: 24 },
+  tituloSecao: { fontSize: 14, fontWeight: '600', color: '#7B8794', marginBottom: 8 },
+  descanso: { fontSize: 16, color: '#9AA5B1', paddingVertical: 4 },
+  fab: {
+    position: 'absolute',
+    right: 24,
+    bottom: 24,
+    width: 56,
+    height: 56,
+    borderRadius: 28,
+    backgroundColor: '#4F7CAC',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  textoFab: { color: '#FFFFFF', fontSize: 32, lineHeight: 36 },
 });
