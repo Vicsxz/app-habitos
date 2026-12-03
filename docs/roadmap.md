@@ -23,7 +23,7 @@ Ordem de execução. Cada item vira uma branch curta e commits pequenos.
 
 ## Extras
 
-- [ ] Tela Progresso: dias ativos na semana (`feat/progresso`)
+- [x] Tela Progresso: dias ativos na semana (`feat/progresso`)
 - [ ] Lembrete diário (`feat/lembrete-diario`)
 - [ ] Gráfico de progresso (`feat/grafico`)
 - [ ] Hábitos arquivados: ver e restaurar (`feat/arquivados`)
