@@ -1,6 +1,6 @@
 import { useNavigation, type StaticScreenProps } from '@react-navigation/native';
 import { useEffect, useState } from 'react';
-import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Alert, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { SeletorDiasDescanso } from '../components/SeletorDiasDescanso';
 import { descansoRepository } from '../repositories/descansoRepository';
@@ -66,6 +66,23 @@ export function FormularioHabitoScreen({ route }: Props) {
     }
   }
 
+  async function arquivar(id: number) {
+    try {
+      await habitoRepository.arquivar(id, hoje());
+      navigation.goBack();
+    } catch (e) {
+      setErro(e instanceof Error ? e.message : 'Não foi possível arquivar o hábito.');
+    }
+  }
+
+  function confirmarArquivamento() {
+    if (habitoId === undefined) return;
+    Alert.alert('Arquivar hábito?', 'Ele sai da lista, mas o histórico fica guardado.', [
+      { text: 'Cancelar', style: 'cancel' },
+      { text: 'Arquivar', onPress: () => arquivar(habitoId) },
+    ]);
+  }
+
   return (
     <View style={styles.container}>
       <Text style={styles.rotulo}>Nome</Text>
@@ -89,6 +106,16 @@ export function FormularioHabitoScreen({ route }: Props) {
       <Pressable style={styles.botao} onPress={salvar} accessibilityRole="button">
         <Text style={styles.textoBotao}>Salvar</Text>
       </Pressable>
+
+      {editando && (
+        <Pressable
+          style={styles.botaoSecundario}
+          onPress={confirmarArquivamento}
+          accessibilityRole="button"
+        >
+          <Text style={styles.textoSecundario}>Arquivar hábito</Text>
+        </Pressable>
+      )}
     </View>
   );
 }
@@ -113,4 +140,12 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   textoBotao: { color: '#FFFFFF', fontSize: 16, fontWeight: '600' },
+  botaoSecundario: {
+    borderWidth: 1,
+    borderColor: '#9AA5B1',
+    borderRadius: 8,
+    padding: 14,
+    alignItems: 'center',
+  },
+  textoSecundario: { color: '#52606D', fontSize: 16 },
 });
