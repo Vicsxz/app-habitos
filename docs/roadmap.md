@@ -17,7 +17,7 @@ Ordem de execução. Cada item vira uma branch curta e commits pequenos.
 - [x] Repository de descanso e registros (`feat/repositorio-registros`)
 - [x] Navegação com React Navigation (`feat/navegacao`)
 - [x] Formulário de hábito: criar (`feat/formulario-habito`)
-- [ ] Formulário de hábito: editar e arquivar (`feat/editar-habito`)
+- [x] Formulário de hábito: editar e arquivar (`feat/editar-habito`)
 - [x] Tela Hoje (`feat/tela-hoje`)
 - [ ] Tela Ajustes e saudação (`feat/ajustes-saudacao`)
 
