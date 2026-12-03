@@ -1,0 +1,43 @@
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { createStaticNavigation, type StaticParamList } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+
+import { AjustesScreen } from '../screens/AjustesScreen';
+import { FormularioHabitoScreen } from '../screens/FormularioHabitoScreen';
+import { HojeScreen } from '../screens/HojeScreen';
+import { ProgressoScreen } from '../screens/ProgressoScreen';
+
+const Abas = createBottomTabNavigator({
+  screens: {
+    Hoje: HojeScreen,
+    Progresso: ProgressoScreen,
+    Ajustes: AjustesScreen,
+  },
+});
+
+const PilhaRaiz = createNativeStackNavigator({
+  screens: {
+    Abas: {
+      screen: Abas,
+      options: { headerShown: false },
+    },
+    FormularioHabito: {
+      screen: FormularioHabitoScreen,
+      options: { title: 'Novo hábito', presentation: 'modal' },
+    },
+  },
+});
+
+export const Navegacao = createStaticNavigation(PilhaRaiz);
+
+// Ensina o TypeScript quais telas existem, para o navigate('...') ser checado.
+type ParametrosDaPilha = StaticParamList<typeof PilhaRaiz>;
+
+declare global {
+  namespace ReactNavigation {
+    // Padrão recomendado pela documentação do React Navigation: a interface
+    // fica vazia de propósito, só estende os parâmetros das nossas telas.
+    // eslint-disable-next-line @typescript-eslint/no-empty-object-type
+    interface RootParamList extends ParametrosDaPilha {}
+  }
+}
