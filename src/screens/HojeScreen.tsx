@@ -1,17 +1,26 @@
 import { useNavigation } from '@react-navigation/native';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
+import { useEffect } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { ItemHabito } from '../components/ItemHabito';
 import { useHabitosDeHoje } from '../hooks/useHabitosDeHoje';
+import { useNomeDoUsuario } from '../hooks/useNomeDoUsuario';
+import { saudacao } from '../utils/saudacao';
 
 export function HojeScreen() {
   const navigation = useNavigation();
   const { ativos, emDescanso, carregando, alternar } = useHabitosDeHoje();
+  const nome = useNomeDoUsuario();
 
+  const titulo = nome ? `${saudacao()}, ${nome}` : saudacao();
   const dataDeHoje = format(new Date(), "EEE, d 'de' MMM", { locale: ptBR });
   const vazio = !carregando && ativos.length === 0 && emDescanso.length === 0;
+
+  useEffect(() => {
+    navigation.setOptions({ headerTitle: titulo });
+  }, [navigation, titulo]);
 
   function editar(id: number) {
     navigation.navigate('FormularioHabito', { habitoId: id });
