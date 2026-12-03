@@ -30,8 +30,10 @@ Depois, abra o app no Expo Go.
 
 ## Status
 
-- [ ] Cadastro de hábitos
-- [ ] Marcação diária
-- [ ] Sequência (streak)
-- [ ] Lembretes
+- [x] Cadastro, edição e arquivamento de hábitos
+- [x] Marcação diária
+- [x] Dias de descanso por hábito, com histórico
+- [x] Saudação personalizada
+- [ ] Constância por dias ativos
+- [ ] Lembrete diário
 - [ ] Gráfico de progresso
