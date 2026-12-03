@@ -58,4 +58,5 @@ export const descansoRepository = {
   definir,
   buscarVigente,
   estaEmDescanso,
+  listarTodas,
 };

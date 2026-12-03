@@ -44,4 +44,5 @@ export const registroRepository = {
   marcar,
   desmarcar,
   listarMarcadosEm,
+  listarEntre,
 };
