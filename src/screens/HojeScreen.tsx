@@ -13,10 +13,16 @@ export function HojeScreen() {
   const dataDeHoje = format(new Date(), "EEE, d 'de' MMM", { locale: ptBR });
   const vazio = !carregando && ativos.length === 0 && emDescanso.length === 0;
 
+  function editar(id: number) {
+    navigation.navigate('FormularioHabito', { habitoId: id });
+  }
+
   return (
     <View style={styles.container}>
       <ScrollView contentContainerStyle={styles.conteudo}>
         <Text style={styles.data}>{dataDeHoje}</Text>
+
+        {!carregando && !vazio && <Text style={styles.dica}>Segure um hábito para editar.</Text>}
 
         {vazio && (
           <Text style={styles.aviso}>
@@ -30,6 +36,7 @@ export function HojeScreen() {
             nome={habito.nome}
             feito={habito.feito}
             aoAlternar={() => alternar(habito)}
+            aoPressionarLongo={() => editar(habito.id)}
           />
         ))}
 
@@ -37,9 +44,9 @@ export function HojeScreen() {
           <View style={styles.secao}>
             <Text style={styles.tituloSecao}>Em descanso hoje</Text>
             {emDescanso.map((habito) => (
-              <Text key={habito.id} style={styles.descanso}>
-                · {habito.nome}
-              </Text>
+              <Pressable key={habito.id} onLongPress={() => editar(habito.id)}>
+                <Text style={styles.descanso}>· {habito.nome}</Text>
+              </Pressable>
             ))}
           </View>
         )}
@@ -61,6 +68,7 @@ const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#FFFFFF' },
   conteudo: { padding: 24, paddingBottom: 120 },
   data: { fontSize: 14, color: '#7B8794', marginBottom: 8 },
+  dica: { fontSize: 13, color: '#9AA5B1', marginBottom: 8 },
   aviso: { fontSize: 16, color: '#52606D', marginTop: 16 },
   secao: { marginTop: 24 },
   tituloSecao: { fontSize: 14, fontWeight: '600', color: '#7B8794', marginBottom: 8 },

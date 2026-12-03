@@ -4,12 +4,14 @@ type Props = {
   nome: string;
   feito: boolean;
   aoAlternar: () => void;
+  aoPressionarLongo?: () => void;
 };
 
-export function ItemHabito({ nome, feito, aoAlternar }: Props) {
+export function ItemHabito({ nome, feito, aoAlternar, aoPressionarLongo }: Props) {
   return (
     <Pressable
       onPress={aoAlternar}
+      onLongPress={aoPressionarLongo}
       accessibilityRole="checkbox"
       accessibilityState={{ checked: feito }}
       style={styles.item}
