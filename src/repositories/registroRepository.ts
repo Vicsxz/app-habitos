@@ -1,5 +1,6 @@
 import { abrirBanco } from '../database';
-import type { DataISO } from '../types/habitos';
+import type { DataISO, Registro } from '../types/habitos';
+import { paraRegistro, type LinhaRegistro } from './mapeadores';
 
 /** Marca o hábito como feito na data. Marcar duas vezes o mesmo dia não gera erro. */
 async function marcar(habitoId: number, data: DataISO): Promise<void> {
@@ -26,6 +27,17 @@ async function listarMarcadosEm(data: DataISO): Promise<number[]> {
     data,
   );
   return linhas.map((linha) => linha.habito_id);
+}
+
+/** Registros de todos os hábitos entre duas datas (inclusive). */
+async function listarEntre(de: DataISO, ate: DataISO): Promise<Registro[]> {
+  const db = await abrirBanco();
+  const linhas = await db.getAllAsync<LinhaRegistro>(
+    'SELECT * FROM registros WHERE data >= ? AND data <= ?',
+    de,
+    ate,
+  );
+  return linhas.map(paraRegistro);
 }
 
 export const registroRepository = {

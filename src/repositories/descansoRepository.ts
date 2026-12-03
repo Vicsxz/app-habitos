@@ -45,6 +45,15 @@ async function estaEmDescanso(habitoId: number, data: DataISO): Promise<boolean>
   return regra.dias.includes(diaDaSemana(data));
 }
 
+/** Todas as regras de descanso de todos os hábitos, em ordem de início. */
+async function listarTodas(): Promise<RegraDescanso[]> {
+  const db = await abrirBanco();
+  const linhas = await db.getAllAsync<LinhaRegraDescanso>(
+    'SELECT * FROM regras_descanso ORDER BY habito_id, vigente_desde',
+  );
+  return linhas.map(paraRegraDescanso);
+}
+
 export const descansoRepository = {
   definir,
   buscarVigente,
