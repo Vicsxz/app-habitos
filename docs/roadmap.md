@@ -19,7 +19,7 @@ Ordem de execução. Cada item vira uma branch curta e commits pequenos.
 - [x] Formulário de hábito: criar (`feat/formulario-habito`)
 - [x] Formulário de hábito: editar e arquivar (`feat/editar-habito`)
 - [x] Tela Hoje (`feat/tela-hoje`)
-- [ ] Tela Ajustes e saudação (`feat/ajustes-saudacao`)
+- [x] Tela Ajustes e saudação (`feat/ajustes-saudacao`)
 
 ## Extras
 
