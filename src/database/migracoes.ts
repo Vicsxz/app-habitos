@@ -31,6 +31,12 @@ const MIGRACOES: string[] = [
     UNIQUE (habito_id, data)
   );
   `,
+  // Versão 2: uma regra de descanso por hábito em cada data de início
+  `
+  DROP INDEX idx_regras_habito_vigencia;
+  CREATE UNIQUE INDEX idx_regras_unica_vigencia
+    ON regras_descanso (habito_id, vigente_desde);
+  `,
 ];
 
 /** Aplica, em ordem, as migrações que o banco ainda não tem. */
