@@ -26,7 +26,7 @@ Ordem de execução. Cada item vira uma branch curta e commits pequenos.
 - [x] Tela Progresso: dias ativos na semana (`feat/progresso`)
 - [x] Marcar ou desmarcar dias anteriores na tela Progresso (`feat/marcar-dia-anterior`)
 - [ ] Gráfico de progresso (`feat/grafico`)
-- [ ] Hábitos arquivados: ver e restaurar (`feat/arquivados`)
+- [x] Hábitos arquivados: ver, restaurar e excluir definitivamente (`feat/arquivados`)
 
 ## Acabamento
 

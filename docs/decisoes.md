@@ -26,6 +26,21 @@ Decisões que moldaram o projeto. O contexto geral vem primeiro, depois as decis
 - Algumas escolhas podem não servir a todo mundo, e tudo bem: o objetivo é um app que eu realmente use.
 - Usar o app no dia a dia gera feedback real para melhorar o projeto.
 
+## 2026-12-05: exclusão definitiva só a partir dos hábitos arquivados
+
+**Contexto:** a decisão inicial foi arquivar em vez de excluir, para não perder histórico por acidente. Com a tela de arquivados pronta, surgiu a necessidade de limpar de vez hábitos criados por engano ou testes.
+
+**Decisão:** permitir excluir um hábito para sempre, mas só a partir da tela de arquivados. O caminho tem duas etapas deliberadas: arquivar primeiro, excluir depois, com um aviso de que não há volta.
+
+**Alternativa descartada:** botão de excluir direto no formulário de edição. Ficaria perto demais do uso diário e aumentaria o risco de apagar sem querer.
+
+**Consequências:**
+
+- A exclusão apaga o hábito, as marcações e as regras de descanso numa única transação: ou apaga tudo, ou nada.
+- Restaurar um hábito não recria nada, só tira a data de arquivamento. Todo o histórico continua valendo.
+- Por enquanto o aviso é um `Alert` simples. Na reestilização ele vira um modal chamativo, possivelmente exigindo digitar o nome do hábito.
+- Ponto em aberto: depois de restaurar, os dias em que o hábito ficou arquivado aparecem na tela Progresso como dias sem marcação. Falta decidir se isso deve ser tratado.
+
 ## 2026-12-05: lembrete diário adiado até existir um development build
 
 **Contexto:** o lembrete diário foi implementado até a etapa de teste no Expo Go (58.0.6, Android 11). A permissão ficou concedida e as notificações foram agendadas, mas nenhuma apareceu. A criação e a leitura de canais de notificação falham com `NullPointerException` no código nativo (`ExpoNotificationChannelManager`). A causa exata não foi confirmada: não há relato documentado desse erro para o SDK 58, e o código da minha parte (JavaScript) chega correto ao módulo nativo.
