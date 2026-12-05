@@ -36,5 +36,5 @@ Depois, abra o app no Expo Go.
 - [x] Saudação personalizada
 - [ ] Constância por dias ativos
 - [x] Marcar dias anteriores
-- [ ] Lembrete diário
+- [ ] Lembrete diário (adiado: depende de um development build)
 - [ ] Gráfico de progresso
