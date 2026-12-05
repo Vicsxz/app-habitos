@@ -26,6 +26,30 @@ Decisões que moldaram o projeto. O contexto geral vem primeiro, depois as decis
 - Algumas escolhas podem não servir a todo mundo, e tudo bem: o objetivo é um app que eu realmente use.
 - Usar o app no dia a dia gera feedback real para melhorar o projeto.
 
+## 2026-12-05: lembrete diário adiado até existir um development build
+
+**Contexto:** o lembrete diário foi implementado até a etapa de teste no Expo Go (58.0.6, Android 11). A permissão ficou concedida e as notificações foram agendadas, mas nenhuma apareceu. A criação e a leitura de canais de notificação falham com `NullPointerException` no código nativo (`ExpoNotificationChannelManager`). A causa exata não foi confirmada: não há relato documentado desse erro para o SDK 58, e o código da minha parte (JavaScript) chega correto ao módulo nativo.
+
+**Decisão:** adiar o lembrete até existir um _development build_ (um app Android próprio, com o código nativo do projeto). Antes disso, o app prioriza as funções essenciais e, depois delas, uma etapa de reestilização visual.
+
+**Alternativas descartadas:**
+
+- Trocar de biblioteca de notificações: toda alternativa depende de código nativo, e o Expo Go só traz o que já vem embutido nele.
+- Fazer o development build agora: é um passo grande (conta na Expo e build na nuvem, ou Android SDK local) e as funções essenciais ainda estavam pendentes.
+
+**Já decidido para quando o lembrete voltar:**
+
+- Dois textos alternados, sem citar nomes de hábitos.
+- Desligado por padrão, com liga/desliga nos Ajustes.
+- Seletor de horário nativo, com 20:00 como sugestão inicial.
+- Janela de 30 dias de notificações agendadas, renovada a cada abertura do app, para pular dias sem hábitos ativos.
+
+**Consequências:**
+
+- O código-base (`src/notificacoes/`) fica pronto no repositório, mas desligado do app.
+- O app precisa do development build também para o uso diário, já que o Expo Go depende do computador ligado.
+- A ordem do que vem a seguir fica: funções essenciais, reestilização visual, development build e lembrete.
+
 ## 2026-12-04: marcar dias anteriores tocando no dia, na tela Progresso
 
 **Contexto:** só era possível marcar o dia de hoje. Um dia esquecido ficava "em aberto" para sempre, o que pesa contra a ideia de constância sem cobrança.
