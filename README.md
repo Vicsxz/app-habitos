@@ -35,5 +35,6 @@ Depois, abra o app no Expo Go.
 - [x] Dias de descanso por hábito, com histórico
 - [x] Saudação personalizada
 - [ ] Constância por dias ativos
+- [x] Marcar dias anteriores
 - [ ] Lembrete diário
 - [ ] Gráfico de progresso

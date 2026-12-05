@@ -26,6 +26,21 @@ Decisões que moldaram o projeto. O contexto geral vem primeiro, depois as decis
 - Algumas escolhas podem não servir a todo mundo, e tudo bem: o objetivo é um app que eu realmente use.
 - Usar o app no dia a dia gera feedback real para melhorar o projeto.
 
+## 2026-12-04: marcar dias anteriores tocando no dia, na tela Progresso
+
+**Contexto:** só era possível marcar o dia de hoje. Um dia esquecido ficava "em aberto" para sempre, o que pesa contra a ideia de constância sem cobrança.
+
+**Decisão:** permitir marcar ou desmarcar qualquer dia da janela de 7 dias tocando nele na tela Progresso. A tela Hoje continua só com o dia atual.
+
+**Alternativa descartada:** navegar por dias na tela Hoje, com setas no cabeçalho. Mostraria a lista inteira de um dia passado, mas complicaria a tela principal e exigiria recalcular o descanso por dia. Pode virar um item futuro se fizer falta.
+
+**Consequências:**
+
+- Pouco código novo: os repositories já aceitavam qualquer data.
+- Dias antes da criação do hábito ficam bloqueados.
+- Um dia de descanso marcado conta como feito, e o total possível sobe.
+- Só os últimos 7 dias podem ser corrigidos, por enquanto.
+
 ## 2026-12-01: sem Kanban, foco em documentação e commits
 
 **Contexto:** o projeto é pequeno e desenvolvido por uma pessoa só. O quadro Kanban do GitHub Projects exigia manter cartões e status, o que atrapalhava o ritmo de desenvolvimento.
