@@ -1,9 +1,11 @@
+import { useNavigation } from '@react-navigation/native';
 import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { configuracoesRepository } from '../repositories/configuracoesRepository';
 
 export function AjustesScreen() {
+  const navigation = useNavigation();
   const [nome, setNome] = useState('');
   const [salvo, setSalvo] = useState(false);
   const [erro, setErro] = useState<string | null>(null);
@@ -50,6 +52,14 @@ export function AjustesScreen() {
       <Pressable style={styles.botao} onPress={salvar} accessibilityRole="button">
         <Text style={styles.textoBotao}>Salvar</Text>
       </Pressable>
+
+      <Pressable
+        style={styles.botaoSecundario}
+        onPress={() => navigation.navigate('Arquivados')}
+        accessibilityRole="button"
+      >
+        <Text style={styles.textoBotaoSecundario}>Hábitos arquivados</Text>
+      </Pressable>
     </View>
   );
 }
@@ -75,4 +85,13 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   textoBotao: { color: '#FFFFFF', fontSize: 16, fontWeight: '600' },
+  botaoSecundario: {
+    marginTop: 8,
+    borderWidth: 1,
+    borderColor: '#4F7CAC',
+    borderRadius: 8,
+    padding: 14,
+    alignItems: 'center',
+  },
+  textoBotaoSecundario: { color: '#4F7CAC', fontSize: 16, fontWeight: '600' },
 });

@@ -1,7 +1,7 @@
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createStaticNavigation, type StaticParamList } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-
+import { ArquivadosScreen } from '../screens/ArquivadosScreen';
 import { AjustesScreen } from '../screens/AjustesScreen';
 import { FormularioHabitoScreen } from '../screens/FormularioHabitoScreen';
 import { HojeScreen } from '../screens/HojeScreen';
@@ -24,6 +24,10 @@ const PilhaRaiz = createNativeStackNavigator({
     FormularioHabito: {
       screen: FormularioHabitoScreen,
       options: { title: 'Novo hábito', presentation: 'modal' },
+    },
+    Arquivados: {
+      screen: ArquivadosScreen,
+      options: { title: 'Hábitos arquivados' },
     },
   },
 });
