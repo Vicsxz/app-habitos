@@ -40,6 +40,15 @@ async function listarAtivos(): Promise<Habito[]> {
   return linhas.map(paraHabito);
 }
 
+/** Hábitos arquivados, do arquivado mais recentemente para o mais antigo. */
+async function listarArquivados(): Promise<Habito[]> {
+  const db = await abrirBanco();
+  const linhas = await db.getAllAsync<LinhaHabito>(
+    'SELECT * FROM habitos WHERE arquivado_em IS NOT NULL ORDER BY arquivado_em DESC, id DESC',
+  );
+  return linhas.map(paraHabito);
+}
+
 async function buscarPorId(id: number): Promise<Habito | null> {
   const db = await abrirBanco();
   const linha = await db.getFirstAsync<LinhaHabito>('SELECT * FROM habitos WHERE id = ?', id);
@@ -61,10 +70,18 @@ async function arquivar(id: number, hoje: DataISO): Promise<void> {
   await db.runAsync('UPDATE habitos SET arquivado_em = ? WHERE id = ?', hoje, id);
 }
 
+/** Desfaz o arquivamento: o hábito volta às listas com todo o seu histórico. */
+async function restaurar(id: number): Promise<void> {
+  const db = await abrirBanco();
+  await db.runAsync('UPDATE habitos SET arquivado_em = NULL WHERE id = ?', id);
+}
+
 export const habitoRepository = {
   criar,
   listarAtivos,
+  listarArquivados,
   buscarPorId,
   renomear,
   arquivar,
+  restaurar,
 };
