@@ -76,6 +76,19 @@ async function restaurar(id: number): Promise<void> {
   await db.runAsync('UPDATE habitos SET arquivado_em = NULL WHERE id = ?', id);
 }
 
+/**
+ * Exclui o hábito de forma definitiva, junto com as marcações e as regras de descanso.
+ * Não tem volta: a interface só deve chamar isto depois de uma confirmação forte.
+ */
+async function excluir(id: number): Promise<void> {
+  const db = await abrirBanco();
+  await db.withTransactionAsync(async () => {
+    await db.runAsync('DELETE FROM registros WHERE habito_id = ?', id);
+    await db.runAsync('DELETE FROM regras_descanso WHERE habito_id = ?', id);
+    await db.runAsync('DELETE FROM habitos WHERE id = ?', id);
+  });
+}
+
 export const habitoRepository = {
   criar,
   listarAtivos,
@@ -84,4 +97,5 @@ export const habitoRepository = {
   renomear,
   arquivar,
   restaurar,
+  excluir,
 };
