@@ -19,7 +19,7 @@ Princípio do app: incentivar a constância, sem pressão, culpa ou cobrança po
    - Cita apenas os hábitos ativos no dia.
    - Não é enviado se todos os hábitos estiverem em descanso.
    - Tom neutro e convidativo, nunca de cobrança.
-8. **Progresso positivo:** como usuário, quero um gráfico do que consegui, para ver minha evolução.
+8. **Progresso positivo:** como usuário, quero ver um anel do mês para cada hábito, ao tocar nele, para acompanhar minha evolução sem poluir a tela.
 
 ## Fora do escopo (por enquanto)
 

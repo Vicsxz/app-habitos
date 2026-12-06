@@ -26,6 +26,23 @@ Decisões que moldaram o projeto. O contexto geral vem primeiro, depois as decis
 - Algumas escolhas podem não servir a todo mundo, e tudo bem: o objetivo é um app que eu realmente use.
 - Usar o app no dia a dia gera feedback real para melhorar o projeto.
 
+## 2026-12-06: gráfico do mês como anel por hábito, desenhado com react-native-svg
+
+**Contexto:** a história 8 pedia um gráfico da evolução, e o wireframe deixava o desenho para depois. Eu queria algo visual por hábito, mas sem poluir a tela Progresso.
+
+**Decisão:** um anel de progresso do mês atual para cada hábito, que abre ao tocar no nome do hábito e se anima ao encher e esvaziar. É desenhado com `react-native-svg` (que já vem no Expo Go) e a API `Animated` do React Native, sem biblioteca de gráficos pronta.
+
+**Alternativas descartadas:**
+
+- Barras por semana, a primeira proposta: mostrariam a tendência geral, mas eu preferi acompanhar cada hábito.
+- Uma biblioteca pronta de anel: pouco ganho para um desenho de poucas linhas, e mais uma dependência de terceiros para manter.
+
+**Consequências:**
+
+- O cálculo da constância foi reaproveitado: `calcularConstancia` ganhou o parâmetro opcional `quantidadeDeDias`, e a regra de cada dia (descanso, dias antes da criação, hoje em aberto) é a mesma da janela de 7 dias.
+- Só o mês atual aparece. Navegar por meses anteriores pediria trocar a quantidade de dias por um intervalo de datas, e fica para depois, se fizer falta.
+- A animação roda no JavaScript (`useNativeDriver: false`), porque propriedades de SVG não rodam na camada nativa.
+
 ## 2026-12-05: exclusão definitiva só a partir dos hábitos arquivados
 
 **Contexto:** a decisão inicial foi arquivar em vez de excluir, para não perder histórico por acidente. Com a tela de arquivados pronta, surgiu a necessidade de limpar de vez hábitos criados por engano ou testes.

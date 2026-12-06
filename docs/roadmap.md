@@ -25,15 +25,16 @@ Ordem de execução. Cada item vira uma branch curta e commits pequenos.
 
 - [x] Tela Progresso: dias ativos na semana (`feat/progresso`)
 - [x] Marcar ou desmarcar dias anteriores na tela Progresso (`feat/marcar-dia-anterior`)
-- [ ] Gráfico de progresso (`feat/grafico`)
 - [x] Hábitos arquivados: ver, restaurar e excluir definitivamente (`feat/arquivados`)
+- [x] Gráfico de progresso: anel do mês por hábito, ao tocar no hábito (`feat/grafico`)
+- [ ] Dias em que o hábito esteve arquivado não contam no progresso (`feat/dias-arquivados`)
 
 ## Acabamento
 
-- [ ] Reestilização visual: só depois de todas as funções estarem prontas
-- [ ] README final com prints ou GIF (`docs/readme-final`)
+- [ ] Reestilização visual, em etapas: guia de estilo, modo claro e escuro, componentes e telas
 
 ## Adiado
 
 - [ ] Development build: app Android próprio, também necessário para o uso diário
 - [ ] Lembrete diário: notificação local com liga/desliga e horário em Ajustes (`feat/lembrete-diario`). Bloqueado pelo Expo Go, veja `docs/decisoes.md` (2026-12-05)
+- [ ] README final com prints ou GIF (`docs/readme-final`), depois do development build
