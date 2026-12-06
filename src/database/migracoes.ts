@@ -37,6 +37,21 @@ const MIGRACOES: string[] = [
   CREATE UNIQUE INDEX idx_regras_unica_vigencia
     ON regras_descanso (habito_id, vigente_desde);
   `,
+  // Versão 3: períodos em que um hábito ficou arquivado.
+  // inicio = dia em que foi arquivado; fim = dia em que foi restaurado (vazio enquanto arquivado).
+  // Os dias de inicio até o dia anterior a fim não contam no progresso.
+  `
+  CREATE TABLE periodos_arquivamento (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    habito_id INTEGER NOT NULL REFERENCES habitos(id),
+    inicio TEXT NOT NULL,
+    fim TEXT
+  );
+  CREATE INDEX idx_periodos_habito ON periodos_arquivamento (habito_id);
+
+  INSERT INTO periodos_arquivamento (habito_id, inicio)
+  SELECT id, arquivado_em FROM habitos WHERE arquivado_em IS NOT NULL;
+  `,
 ];
 
 /** Aplica, em ordem, as migrações que o banco ainda não tem. */
