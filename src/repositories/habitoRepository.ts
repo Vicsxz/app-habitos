@@ -1,6 +1,12 @@
 import { abrirBanco } from '../database';
-import type { DataISO, Habito, NovoHabito } from '../types/habitos';
-import { diasParaTexto, paraHabito, type LinhaHabito } from './mapeadores';
+import type { DataISO, Habito, NovoHabito, PeriodoArquivamento } from '../types/habitos';
+import {
+  diasParaTexto,
+  paraHabito,
+  paraPeriodoArquivamento,
+  type LinhaHabito,
+  type LinhaPeriodoArquivamento,
+} from './mapeadores';
 
 /** Cria o hábito e a sua primeira regra de descanso, de uma vez só. */
 async function criar(novo: NovoHabito, hoje: DataISO): Promise<Habito> {
@@ -49,6 +55,15 @@ async function listarArquivados(): Promise<Habito[]> {
   return linhas.map(paraHabito);
 }
 
+/** Todos os períodos em que algum hábito esteve arquivado. */
+async function listarPeriodos(): Promise<PeriodoArquivamento[]> {
+  const db = await abrirBanco();
+  const linhas = await db.getAllAsync<LinhaPeriodoArquivamento>(
+    'SELECT * FROM periodos_arquivamento ORDER BY habito_id, inicio',
+  );
+  return linhas.map(paraPeriodoArquivamento);
+}
+
 async function buscarPorId(id: number): Promise<Habito | null> {
   const db = await abrirBanco();
   const linha = await db.getFirstAsync<LinhaHabito>('SELECT * FROM habitos WHERE id = ?', id);
@@ -64,20 +79,52 @@ async function renomear(id: number, novoNome: string): Promise<void> {
   await db.runAsync('UPDATE habitos SET nome = ? WHERE id = ?', nome, id);
 }
 
-/** Tira o hábito das listas sem apagar nada: histórico e regras continuam no banco. */
+/**
+ * Tira o hábito das listas sem apagar nada: histórico e regras continuam no banco.
+ * Abre um período de arquivamento, para esses dias não contarem no progresso.
+ */
 async function arquivar(id: number, hoje: DataISO): Promise<void> {
   const db = await abrirBanco();
-  await db.runAsync('UPDATE habitos SET arquivado_em = ? WHERE id = ?', hoje, id);
-}
-
-/** Desfaz o arquivamento: o hábito volta às listas com todo o seu histórico. */
-async function restaurar(id: number): Promise<void> {
-  const db = await abrirBanco();
-  await db.runAsync('UPDATE habitos SET arquivado_em = NULL WHERE id = ?', id);
+  await db.withTransactionAsync(async () => {
+    const resultado = await db.runAsync(
+      'UPDATE habitos SET arquivado_em = ? WHERE id = ? AND arquivado_em IS NULL',
+      hoje,
+      id,
+    );
+    if (resultado.changes > 0) {
+      await db.runAsync(
+        'INSERT INTO periodos_arquivamento (habito_id, inicio) VALUES (?, ?)',
+        id,
+        hoje,
+      );
+    }
+  });
 }
 
 /**
- * Exclui o hábito de forma definitiva, junto com as marcações e as regras de descanso.
+ * Desfaz o arquivamento: o hábito volta às listas com todo o seu histórico.
+ * Fecha o período de arquivamento: o dia da restauração já conta como ativo.
+ */
+async function restaurar(id: number, hoje: DataISO): Promise<void> {
+  const db = await abrirBanco();
+  await db.withTransactionAsync(async () => {
+    const resultado = await db.runAsync(
+      'UPDATE habitos SET arquivado_em = NULL WHERE id = ? AND arquivado_em IS NOT NULL',
+      id,
+    );
+    if (resultado.changes > 0) {
+      await db.runAsync(
+        'UPDATE periodos_arquivamento SET fim = ? WHERE habito_id = ? AND fim IS NULL',
+        hoje,
+        id,
+      );
+    }
+  });
+}
+
+/**
+ * Exclui o hábito de forma definitiva, junto com as marcações, as regras de descanso
+ * e os períodos de arquivamento.
  * Não tem volta: a interface só deve chamar isto depois de uma confirmação forte.
  */
 async function excluir(id: number): Promise<void> {
@@ -85,6 +132,7 @@ async function excluir(id: number): Promise<void> {
   await db.withTransactionAsync(async () => {
     await db.runAsync('DELETE FROM registros WHERE habito_id = ?', id);
     await db.runAsync('DELETE FROM regras_descanso WHERE habito_id = ?', id);
+    await db.runAsync('DELETE FROM periodos_arquivamento WHERE habito_id = ?', id);
     await db.runAsync('DELETE FROM habitos WHERE id = ?', id);
   });
 }
@@ -93,6 +141,7 @@ export const habitoRepository = {
   criar,
   listarAtivos,
   listarArquivados,
+  listarPeriodos,
   buscarPorId,
   renomear,
   arquivar,

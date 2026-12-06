@@ -1,4 +1,10 @@
-import type { DiaDaSemana, Habito, RegraDescanso, Registro } from '../types/habitos';
+import type {
+  DiaDaSemana,
+  Habito,
+  PeriodoArquivamento,
+  RegraDescanso,
+  Registro,
+} from '../types/habitos';
 
 /** Linhas como o banco as devolve (snake_case). */
 export type LinhaHabito = {
@@ -56,4 +62,19 @@ export function diasParaTexto(dias: DiaDaSemana[]): string {
 export function textoParaDias(texto: string): DiaDaSemana[] {
   if (texto === '') return [];
   return texto.split(',').map((dia) => Number(dia) as DiaDaSemana);
+}
+export type LinhaPeriodoArquivamento = {
+  id: number;
+  habito_id: number;
+  inicio: string;
+  fim: string | null;
+};
+
+export function paraPeriodoArquivamento(linha: LinhaPeriodoArquivamento): PeriodoArquivamento {
+  return {
+    id: linha.id,
+    habitoId: linha.habito_id,
+    inicio: linha.inicio,
+    fim: linha.fim,
+  };
 }

@@ -30,3 +30,11 @@ export type NovoHabito = {
   nome: string;
   diasDescanso: DiaDaSemana[];
 };
+/** Intervalo em que um hábito ficou arquivado: de inicio até o dia anterior a fim. */
+export type PeriodoArquivamento = {
+  id: number;
+  habitoId: number;
+  inicio: DataISO;
+  /** Vazio (null) enquanto o hábito continua arquivado. */
+  fim: DataISO | null;
+};

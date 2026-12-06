@@ -1,6 +1,6 @@
 import { useFocusEffect } from '@react-navigation/native';
 import { useCallback, useState } from 'react';
-
+import { hoje } from '../utils/datas';
 import { habitoRepository } from '../repositories/habitoRepository';
 import type { Habito } from '../types/habitos';
 
@@ -28,7 +28,7 @@ export function useHabitosArquivados() {
   );
 
   async function restaurar(id: number) {
-    await habitoRepository.restaurar(id);
+    await habitoRepository.restaurar(id, hoje());
     setArquivados((atuais) => atuais.filter((habito) => habito.id !== id));
   }
 
