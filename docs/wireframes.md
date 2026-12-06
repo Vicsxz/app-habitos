@@ -58,18 +58,23 @@ Rascunhos de baixa fidelidade: mostram a organização das telas, não o visual 
 │ Ler 20 minutos               │
 │ Esta semana: 4 de 6 dias     │
 │ ●●●●○○   (descanso: dom)     │
+│        ╭──────────╮          │
+│        │  12/20   │          │
+│        ╰──────────╯          │
+│       dezembro de 2026       │
 │                              │
 │ Caminhar                     │
 │ Esta semana: 5 de 6 dias     │
 │ ●●●●●○                       │
 │                              │
-│ (gráfico entra depois)       │
+│ Toque no nome para ver o mês │
 ├──────────────────────────────┤
 │  Hoje | Progresso | Ajustes  │
 └──────────────────────────────┘
 ```
 
 - O texto destaca o que foi feito, nunca o que falhou.
+- Tocar no nome de um hábito abre o anel do mês (dias feitos sobre os possíveis), que enche com uma animação.
 
 ## 4. Ajustes
 
