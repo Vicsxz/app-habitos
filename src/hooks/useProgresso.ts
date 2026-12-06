@@ -7,6 +7,7 @@ import { habitoRepository } from '../repositories/habitoRepository';
 import { registroRepository } from '../repositories/registroRepository';
 import {
   calcularConstancia,
+  diasDoMesAteHoje,
   TAMANHO_DA_JANELA,
   type Constancia,
   type DiaDaJanela,
@@ -15,17 +16,27 @@ import { hoje, paraDataISO } from '../utils/datas';
 
 export function useProgresso() {
   const [constancias, setConstancias] = useState<Constancia[]>([]);
+  const [mensais, setMensais] = useState<Record<number, Constancia>>({});
   const [carregando, setCarregando] = useState(true);
 
   const carregar = useCallback(async () => {
     const dia = hoje();
-    const inicio = paraDataISO(subDays(parseISO(dia), TAMANHO_DA_JANELA - 1));
+    const diasNoMes = diasDoMesAteHoje(dia);
+    const inicioDaJanela = paraDataISO(subDays(parseISO(dia), TAMANHO_DA_JANELA - 1));
+    const inicioDoMes = paraDataISO(subDays(parseISO(dia), diasNoMes - 1));
+    const inicio = inicioDoMes < inicioDaJanela ? inicioDoMes : inicioDaJanela;
 
     const habitos = await habitoRepository.listarAtivos();
     const regras = await descansoRepository.listarTodas();
     const registros = await registroRepository.listarEntre(inicio, dia);
 
+    const doMes: Record<number, Constancia> = {};
+    for (const habito of habitos) {
+      doMes[habito.id] = calcularConstancia(habito, regras, registros, dia, diasNoMes);
+    }
+
     setConstancias(habitos.map((habito) => calcularConstancia(habito, regras, registros, dia)));
+    setMensais(doMes);
     setCarregando(false);
   }, []);
 
@@ -51,5 +62,5 @@ export function useProgresso() {
     }
   }
 
-  return { constancias, carregando, alternarDia };
+  return { constancias, mensais, carregando, alternarDia };
 }
