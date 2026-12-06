@@ -28,14 +28,17 @@ export function useProgresso() {
 
     const habitos = await habitoRepository.listarAtivos();
     const regras = await descansoRepository.listarTodas();
+    const periodos = await habitoRepository.listarPeriodos();
     const registros = await registroRepository.listarEntre(inicio, dia);
 
     const doMes: Record<number, Constancia> = {};
     for (const habito of habitos) {
-      doMes[habito.id] = calcularConstancia(habito, regras, registros, dia, diasNoMes);
+      doMes[habito.id] = calcularConstancia(habito, regras, registros, periodos, dia, diasNoMes);
     }
 
-    setConstancias(habitos.map((habito) => calcularConstancia(habito, regras, registros, dia)));
+    setConstancias(
+      habitos.map((habito) => calcularConstancia(habito, regras, registros, periodos, dia)),
+    );
     setMensais(doMes);
     setCarregando(false);
   }, []);
@@ -48,7 +51,7 @@ export function useProgresso() {
 
   /** Marca o dia se estava sem marcação, ou desmarca se estava feito. */
   async function alternarDia(habitoId: number, dia: DiaDaJanela) {
-    if (dia.estado === 'anterior') return;
+    if (dia.estado === 'anterior' || dia.estado === 'arquivado') return;
 
     try {
       if (dia.estado === 'feito') {
