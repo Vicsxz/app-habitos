@@ -12,7 +12,10 @@ const Abas = createBottomTabNavigator({
   // Troca a barra padrão pela nossa, flutuante e só com ícones.
   tabBar: (props) => <BarraDeAbas {...props} />,
   screens: {
-    Hoje: HojeScreen,
+    Hoje: {
+      screen: HojeScreen,
+      options: { headerShown: false },
+    },
     Progresso: ProgressoScreen,
     Ajustes: AjustesScreen,
   },
