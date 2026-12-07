@@ -3,18 +3,38 @@ import { useEffect, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { iniciarBanco } from './src/database';
+import { useTema } from './src/hooks/useTema';
 import { Navegacao } from './src/navigation/Navegacao';
+import { configuracoesRepository } from './src/repositories/configuracoesRepository';
+import type { PreferenciaDeTema } from './src/tema/tema';
+import { TemaProvider } from './src/tema/TemaProvider';
 
 type Estado = 'carregando' | 'pronto' | 'erro';
 
+function Conteudo() {
+  const { nome } = useTema();
+
+  return (
+    <>
+      <Navegacao />
+      <StatusBar style={nome === 'escuro' ? 'light' : 'dark'} />
+    </>
+  );
+}
+
 export default function App() {
   const [estado, setEstado] = useState<Estado>('carregando');
+  const [preferenciaInicial, setPreferenciaInicial] = useState<PreferenciaDeTema>('automatico');
 
   useEffect(() => {
-    iniciarBanco()
-      .then(() => setEstado('pronto'))
+    // O banco e a preferência de tema carregam juntos; o app só aparece quando os dois terminam.
+    Promise.all([iniciarBanco(), configuracoesRepository.obterTema()])
+      .then(([, preferencia]) => {
+        setPreferenciaInicial(preferencia);
+        setEstado('pronto');
+      })
       .catch((erro) => {
-        console.error('Falha ao iniciar o banco:', erro);
+        console.error('Falha ao iniciar o app:', erro);
         setEstado('erro');
       });
   }, []);
@@ -31,10 +51,9 @@ export default function App() {
   }
 
   return (
-    <>
-      <Navegacao />
-      <StatusBar style="auto" />
-    </>
+    <TemaProvider preferenciaInicial={preferenciaInicial}>
+      <Conteudo />
+    </TemaProvider>
   );
 }
 
