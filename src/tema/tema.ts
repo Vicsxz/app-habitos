@@ -81,7 +81,7 @@ export const RAIOS = {
   medio: 14,
   grande: 20,
   /** Cards e modais */
-  card: 20,
+  card: 24,
   /** Barra flutuante e botões em formato de pílula */
   pilula: 999,
 } as const;
