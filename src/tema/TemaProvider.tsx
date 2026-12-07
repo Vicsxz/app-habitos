@@ -1,9 +1,8 @@
-import { createContext, useMemo, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useMemo, useState, type ReactNode } from 'react';
 import { useColorScheme } from 'react-native';
 
-import { CORES, type Cores, type NomeDoTema } from './tema';
-
-export type PreferenciaDeTema = 'automatico' | 'claro' | 'escuro';
+import { configuracoesRepository } from '../repositories/configuracoesRepository';
+import { CORES, type Cores, type NomeDoTema, type PreferenciaDeTema } from './tema';
 
 export type ValorDoTema = {
   /** Modo que está valendo agora (já resolvido, nunca "automático") */
@@ -11,6 +10,7 @@ export type ValorDoTema = {
   cores: Cores;
   /** O que o usuário escolheu, inclusive "automático" */
   preferencia: PreferenciaDeTema;
+  /** Troca a escolha e já guarda no celular */
   definirPreferencia: (preferencia: PreferenciaDeTema) => void;
 };
 
@@ -22,9 +22,16 @@ type Props = {
 };
 
 export function TemaProvider({ children, preferenciaInicial = 'automatico' }: Props) {
-  const [preferencia, definirPreferencia] = useState<PreferenciaDeTema>(preferenciaInicial);
+  const [preferencia, setPreferencia] = useState<PreferenciaDeTema>(preferenciaInicial);
   // Modo atual do celular: 'light', 'dark' ou nulo (se o sistema não informar).
   const esquemaDoSistema = useColorScheme();
+
+  const definirPreferencia = useCallback((nova: PreferenciaDeTema) => {
+    setPreferencia(nova);
+    configuracoesRepository
+      .salvarTema(nova)
+      .catch((erro) => console.error('Falha ao salvar o tema:', erro));
+  }, []);
 
   const valor = useMemo<ValorDoTema>(() => {
     const nome: NomeDoTema =
@@ -35,7 +42,7 @@ export function TemaProvider({ children, preferenciaInicial = 'automatico' }: Pr
         : preferencia;
 
     return { nome, cores: CORES[nome], preferencia, definirPreferencia };
-  }, [preferencia, esquemaDoSistema]);
+  }, [preferencia, esquemaDoSistema, definirPreferencia]);
 
   return <TemaContext.Provider value={valor}>{children}</TemaContext.Provider>;
 }

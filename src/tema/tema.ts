@@ -95,3 +95,6 @@ export const ESPACOS = {
   xl: 24,
   xxl: 32,
 } as const;
+
+/** O que o usuário escolhe em Ajustes. "automatico" segue o modo do celular. */
+export type PreferenciaDeTema = 'automatico' | 'claro' | 'escuro';
