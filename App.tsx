@@ -1,5 +1,5 @@
 import { StatusBar } from 'expo-status-bar';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { iniciarBanco } from './src/database';
@@ -7,16 +7,18 @@ import { useTema } from './src/hooks/useTema';
 import { Navegacao } from './src/navigation/Navegacao';
 import { configuracoesRepository } from './src/repositories/configuracoesRepository';
 import type { PreferenciaDeTema } from './src/tema/tema';
+import { criarTemaDeNavegacao } from './src/tema/temaDeNavegacao';
 import { TemaProvider } from './src/tema/TemaProvider';
 
 type Estado = 'carregando' | 'pronto' | 'erro';
 
 function Conteudo() {
-  const { nome } = useTema();
+  const { nome, cores } = useTema();
+  const temaDeNavegacao = useMemo(() => criarTemaDeNavegacao(nome, cores), [nome, cores]);
 
   return (
     <>
-      <Navegacao />
+      <Navegacao theme={temaDeNavegacao} />
       <StatusBar style={nome === 'escuro' ? 'light' : 'dark'} />
     </>
   );
