@@ -27,7 +27,7 @@ Ordem de execução. Cada item vira uma branch curta e commits pequenos.
 - [x] Marcar ou desmarcar dias anteriores na tela Progresso (`feat/marcar-dia-anterior`)
 - [x] Hábitos arquivados: ver, restaurar e excluir definitivamente (`feat/arquivados`)
 - [x] Gráfico de progresso: anel do mês por hábito, ao tocar no hábito (`feat/grafico`)
-- [ ] Dias em que o hábito esteve arquivado não contam no progresso (`feat/dias-arquivados`)
+- [x] Dias em que o hábito esteve arquivado não contam no progresso (`feat/dias-arquivados`)
 
 ## Acabamento
 

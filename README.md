@@ -31,6 +31,7 @@ Depois, abra o app no Expo Go.
 ## Status
 
 - [x] Cadastro, edição e arquivamento de hábitos
+- [x] Tela de hábitos arquivados: ver, restaurar e excluir definitivamente
 - [x] Marcação diária
 - [x] Dias de descanso por hábito, com histórico
 - [x] Saudação personalizada

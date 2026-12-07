@@ -26,6 +26,29 @@ Decisões que moldaram o projeto. O contexto geral vem primeiro, depois as decis
 - Algumas escolhas podem não servir a todo mundo, e tudo bem: o objetivo é um app que eu realmente use.
 - Usar o app no dia a dia gera feedback real para melhorar o projeto.
 
+## 2026-12-06: dias em que o hábito esteve arquivado não contam no progresso
+
+**Contexto:** ao restaurar um hábito arquivado, os dias em que ele ficou parado apareciam como dias sem marcação. Isso soava como cobrança, o oposto da ideia de constância sem culpa.
+
+**Decisão:** guardar cada período de arquivamento numa tabela própria. Os dias dentro de um período não contam nem como feitos nem como possíveis, ficam em branco na tela Progresso e não podem ser marcados.
+
+**Regras:**
+
+- O período vai do dia em que o hábito foi arquivado até o dia anterior à restauração. O dia da restauração já conta como ativo.
+- Um dia marcado conta como feito mesmo dentro de um período, por exemplo quando o hábito é marcado e arquivado no mesmo dia.
+
+**Alternativas descartadas:**
+
+- Guardar só a data de arquivamento: ela se perde ao restaurar, e o período não pode ser reconstruído.
+- Apagar as marcações ao arquivar: contraria a decisão de nunca perder histórico por acidente.
+
+**Consequências:**
+
+- A migração 3 cria a tabela `periodos_arquivamento` e copia os hábitos que já estavam arquivados.
+- Hábitos restaurados antes da migração não têm período registrado, então os dias antigos deles continuam contando. Isso afeta só dados de teste.
+- Arquivar e restaurar no mesmo dia gera um período vazio, sem efeito no progresso.
+- A exclusão definitiva também apaga os períodos do hábito.
+
 ## 2026-12-06: gráfico do mês como anel por hábito, desenhado com react-native-svg
 
 **Contexto:** a história 8 pedia um gráfico da evolução, e o wireframe deixava o desenho para depois. Eu queria algo visual por hábito, mas sem poluir a tela Progresso.
