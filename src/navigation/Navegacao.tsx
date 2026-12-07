@@ -1,6 +1,7 @@
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createStaticNavigation, type StaticParamList } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { BarraDeAbas } from '../components/BarraDeAbas';
 import { ArquivadosScreen } from '../screens/ArquivadosScreen';
 import { AjustesScreen } from '../screens/AjustesScreen';
 import { FormularioHabitoScreen } from '../screens/FormularioHabitoScreen';
@@ -8,6 +9,8 @@ import { HojeScreen } from '../screens/HojeScreen';
 import { ProgressoScreen } from '../screens/ProgressoScreen';
 
 const Abas = createBottomTabNavigator({
+  // Troca a barra padrão pela nossa, flutuante e só com ícones.
+  tabBar: (props) => <BarraDeAbas {...props} />,
   screens: {
     Hoje: HojeScreen,
     Progresso: ProgressoScreen,
