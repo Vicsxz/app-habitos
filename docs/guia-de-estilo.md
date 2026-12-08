@@ -36,6 +36,7 @@ O azul exato `#4F7CAC` fica nos botões, no anel de progresso, no botão `+` e n
 - **Progresso:** um card por hábito. Os dias são ícones (círculo com check, círculo vazio, círculo azul para hoje e lua para descanso), e tocar no nome abre o anel do mês.
 - **Arquivados:** botões circulares de restaurar (azul suave) e de excluir (vermelho suave). A exclusão definitiva abre um modal próprio, centralizado, que sobe com o teclado e só libera o botão depois de digitar o nome do hábito.
 - **Formulário e Ajustes:** cards com ícone nos rótulos e botões em formato de pílula.
+- **Cabeçalhos:** minimalistas, com título pequeno e centralizado, seta de voltar em cor neutra, sem sombra e com o mesmo fundo da tela. A tela Hoje não tem cabeçalho.
 
 ## No código
 
@@ -44,6 +45,5 @@ O azul exato `#4F7CAC` fica nos botões, no anel de progresso, no botão `+` e n
 
 ## Em aberto
 
-- Títulos das telas: reformular os cabeçalhos e decidir a fonte dos títulos (talvez uma serifada).
 - Uma cor de sucesso (verde) no tema. Hoje o "Salvo." em Ajustes usa o azul.
 - Conteúdo passando por baixo da barra flutuante, como refinamento opcional.
