@@ -31,7 +31,9 @@ Ordem de execução. Cada item vira uma branch curta e commits pequenos.
 
 ## Acabamento
 
-- [ ] Reestilização visual, em etapas: guia de estilo, modo claro e escuro, componentes e telas
+- [x] Reestilização visual: guia de estilo, tema claro e escuro, barra flutuante e todas as telas no tema (`feat/tema`, `feat/barra-flutuante`, `feat/tema-tela-*`)
+- [ ] Títulos das telas: cabeçalhos e fonte dos títulos (`feat/titulos-das-telas`)
+- [ ] Desempenho: fechar o anel sem atraso e recarregar menos (`perf/fluidez`)
 
 ## Adiado
 
