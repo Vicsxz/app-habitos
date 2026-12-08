@@ -1,6 +1,14 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useMemo, useState } from 'react';
-import { Modal, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import {
+  KeyboardAvoidingView,
+  Modal,
+  Pressable,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+} from 'react-native';
 
 import { useTema } from '../hooks/useTema';
 import { ESPACOS, RAIOS, type Cores } from '../tema/tema';
@@ -16,7 +24,7 @@ function normalizar(texto: string): string {
   return texto.trim().toLowerCase();
 }
 
-/** Aviso forte antes de apagar um hábito e todo o histórico dele para sempre. */
+/** Confirmação antes de apagar um hábito e todo o histórico dele para sempre. */
 export function ModalDeExclusao({ nome, aoCancelar, aoConfirmar }: Props) {
   const { cores } = useTema();
   const estilos = useMemo(() => criarEstilos(cores), [cores]);
@@ -26,27 +34,29 @@ export function ModalDeExclusao({ nome, aoCancelar, aoConfirmar }: Props) {
 
   return (
     <Modal transparent statusBarTranslucent animationType="fade" onRequestClose={aoCancelar}>
-      <View style={estilos.fundo}>
+      {/* Centraliza o card e, com o teclado aberto, empurra ele para cima só o necessário. */}
+      <KeyboardAvoidingView style={estilos.fundo} behavior="padding">
         <View style={estilos.card} accessibilityViewIsModal>
           <View style={estilos.icone}>
-            <Ionicons name="warning" size={40} color={cores.perigo} />
+            <Ionicons name="trash-outline" size={24} color={cores.perigo} />
           </View>
 
-          <Text style={estilos.titulo}>Excluir para sempre?</Text>
-          <Text style={estilos.texto}>
-            {`“${nome}” e todo o histórico de marcações serão apagados.`}
-          </Text>
-          <Text style={estilos.aviso}>Isso não pode ser desfeito.</Text>
+          <View style={estilos.textos}>
+            <Text style={estilos.titulo}>Excluir para sempre?</Text>
+            <Text style={estilos.descricao}>
+              {`“${nome}” e todo o histórico serão apagados. Isso não pode ser desfeito.`}
+            </Text>
+          </View>
 
-          <Text style={estilos.rotulo}>Para confirmar, digite o nome do hábito:</Text>
           <TextInput
             style={estilos.campo}
             value={digitado}
             onChangeText={setDigitado}
-            placeholder="Nome do hábito"
+            placeholder="Digite o nome para confirmar"
             placeholderTextColor={cores.textoSuave}
             autoCapitalize="none"
             autoCorrect={false}
+            returnKeyType="done"
           />
 
           <View style={estilos.acoes}>
@@ -65,12 +75,12 @@ export function ModalDeExclusao({ nome, aoCancelar, aoConfirmar }: Props) {
               accessibilityState={{ disabled: !liberado }}
             >
               <Text style={[estilos.textoExcluir, !liberado && estilos.textoExcluirBloqueado]}>
-                Excluir para sempre
+                Excluir
               </Text>
             </Pressable>
           </View>
         </View>
-      </View>
+      </KeyboardAvoidingView>
     </Modal>
   );
 }
@@ -79,33 +89,30 @@ function criarEstilos(cores: Cores) {
   return StyleSheet.create({
     fundo: {
       flex: 1,
-      // Card no alto da tela: o teclado não cobre os botões.
-      justifyContent: 'flex-start',
-      paddingTop: 96,
+      justifyContent: 'center',
       paddingHorizontal: ESPACOS.xl,
-      backgroundColor: 'rgba(0, 0, 0, 0.65)',
+      backgroundColor: 'rgba(0, 0, 0, 0.6)',
     },
     card: {
       padding: ESPACOS.xl,
-      gap: ESPACOS.md,
+      gap: ESPACOS.lg,
       backgroundColor: cores.card,
       borderRadius: RAIOS.card,
-      borderWidth: 2,
-      borderColor: cores.perigo,
+      borderWidth: 1,
+      borderColor: cores.borda,
     },
     icone: {
       alignSelf: 'center',
-      width: 72,
-      height: 72,
+      width: 48,
+      height: 48,
       borderRadius: RAIOS.pilula,
       alignItems: 'center',
       justifyContent: 'center',
       backgroundColor: cores.perigoSuave,
     },
-    titulo: { fontSize: 22, fontWeight: '600', textAlign: 'center', color: cores.texto },
-    texto: { fontSize: 16, textAlign: 'center', color: cores.textoSecundario },
-    aviso: { fontSize: 16, fontWeight: '600', textAlign: 'center', color: cores.perigo },
-    rotulo: { marginTop: ESPACOS.sm, fontSize: 14, color: cores.textoSecundario },
+    textos: { gap: ESPACOS.sm },
+    titulo: { fontSize: 20, fontWeight: '600', textAlign: 'center', color: cores.texto },
+    descricao: { fontSize: 15, textAlign: 'center', color: cores.textoSecundario },
     campo: {
       borderWidth: 1,
       borderColor: cores.borda,
@@ -115,7 +122,7 @@ function criarEstilos(cores: Cores) {
       color: cores.texto,
       backgroundColor: cores.fundo,
     },
-    acoes: { flexDirection: 'row', gap: ESPACOS.md, marginTop: ESPACOS.sm },
+    acoes: { flexDirection: 'row', gap: ESPACOS.md },
     botaoCancelar: {
       flex: 1,
       padding: 14,
@@ -126,7 +133,7 @@ function criarEstilos(cores: Cores) {
     },
     textoCancelar: { fontSize: 15, fontWeight: '600', color: cores.texto },
     botaoExcluir: {
-      flex: 1.4,
+      flex: 1,
       padding: 14,
       alignItems: 'center',
       borderRadius: RAIOS.pilula,
