@@ -26,6 +26,29 @@ Decisões que moldaram o projeto. O contexto geral vem primeiro, depois as decis
 - Algumas escolhas podem não servir a todo mundo, e tudo bem: o objetivo é um app que eu realmente use.
 - Usar o app no dia a dia gera feedback real para melhorar o projeto.
 
+## 2026-12-08: reestilização com tema claro e escuro
+
+**Decisão:**
+
+- O app ganha tema Automático, Claro ou Escuro, escolhido em Ajustes e guardado no celular. O Automático segue o modo do celular.
+- As cores ficam em tokens com nome de função (`card`, `texto`, `destaque`...) em `src/tema/tema.ts`, e as telas só leem de `useTema()`. Nenhuma tela escreve cor direto.
+- Cards e barra de navegação ficam sem sombra, separados do fundo pelo tom e por uma borda fina. Isso mudou em relação ao guia de estilo inicial, que previa sombra suave.
+- A barra de navegação flutua só com ícones, mas ocupa o espaço abaixo do conteúdo em vez de ficar por cima dele, para nenhuma tela precisar de espaço extra.
+- A tela Hoje perde o cabeçalho e ganha um card de saudação e um de horário. O lápis de edição saiu dos hábitos: editar é segurar o card.
+- A exclusão definitiva usa um modal próprio, que só libera o botão depois de digitar o nome do hábito. Como apaga o histórico e não tem volta, o atrito extra é de propósito.
+- Os textos de legenda e dica foram trocados por ícones onde o ícone se explica sozinho, sempre com rótulo de acessibilidade.
+- As imagens de referência serviram só de inspiração. O desenho é próprio.
+
+**Por quê:**
+
+- O app é para o meu uso diário, e o modo escuro faz diferença à noite.
+- Com as cores centralizadas, trocar de tema não exige mexer em cada tela, e a base se reaproveita nos próximos apps da série.
+
+**Consequências:**
+
+- O `userInterfaceStyle` do `app.json` passou de `light` para `automatic`. Com `light`, o app ignorava o modo do celular e o Automático não funcionava.
+- Ficam em aberto os títulos das telas, a fonte deles e o desempenho (por exemplo, o atraso ao fechar o anel do mês).
+
 ## 2026-12-06: dias em que o hábito esteve arquivado não contam no progresso
 
 **Contexto:** ao restaurar um hábito arquivado, os dias em que ele ficou parado apareciam como dias sem marcação. Isso soava como cobrança, o oposto da ideia de constância sem culpa.
