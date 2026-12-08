@@ -1,14 +1,14 @@
 import { Ionicons } from '@expo/vector-icons';
 import { format, parseISO } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
-import { useMemo, useRef, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { useTema } from '../hooks/useTema';
 import { ESPACOS, RAIOS, type Cores } from '../tema/tema';
 import type { Constancia, DiaDaJanela, EstadoDoDia } from '../utils/constancia';
 import { diaDaSemana } from '../utils/datas';
-import { AnelDeProgresso, DURACAO_DA_ANIMACAO } from './AnelDeProgresso';
+import { AnelDeProgresso } from './AnelDeProgresso';
 
 const INICIAIS = ['D', 'S', 'T', 'Q', 'Q', 'S', 'S'];
 const NOMES_DOS_DIAS = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
@@ -49,10 +49,8 @@ export function ResumoDeConstancia({ constancia, mensal, aoAlternarDia }: Props)
   const { cores } = useTema();
   const estilos = useMemo(() => criarEstilos(cores), [cores]);
 
-  // "aberto" é o que o usuário pediu; "visivel" fica ligado um pouco mais, para o anel esvaziar.
+  // Ao abrir, o anel nasce vazio e enche com animação. Ao fechar, some na hora.
   const [aberto, setAberto] = useState(false);
-  const [visivel, setVisivel] = useState(false);
-  const temporizador = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const { habito, dias, feitos, possiveis } = constancia;
   const resumo = possiveis === 0 ? 'Sem dias para contar ainda' : `${feitos} de ${possiveis} dias`;
@@ -64,23 +62,11 @@ export function ResumoDeConstancia({ constancia, mensal, aoAlternarDia }: Props)
       })
     : '';
 
-  function alternarMes() {
-    if (temporizador.current) clearTimeout(temporizador.current);
-
-    if (aberto) {
-      setAberto(false);
-      temporizador.current = setTimeout(() => setVisivel(false), DURACAO_DA_ANIMACAO);
-    } else {
-      setVisivel(true);
-      setAberto(true);
-    }
-  }
-
   return (
     <View style={estilos.card}>
       <Pressable
         style={estilos.cabecalho}
-        onPress={alternarMes}
+        onPress={() => setAberto((atual) => !atual)}
         accessibilityRole="button"
         accessibilityState={{ expanded: aberto }}
         accessibilityHint="Mostra ou esconde o progresso do mês"
@@ -98,13 +84,13 @@ export function ResumoDeConstancia({ constancia, mensal, aoAlternarDia }: Props)
         />
       </Pressable>
 
-      {visivel && mensal && (
+      {aberto && mensal && (
         <View style={estilos.mensal}>
           {mensal.possiveis === 0 ? (
             <Text style={estilos.semDias}>Sem dias para contar neste mês ainda.</Text>
           ) : (
             <AnelDeProgresso
-              progresso={aberto ? progressoDoMes : 0}
+              progresso={progressoDoMes}
               textoCentral={`${mensal.feitos}/${mensal.possiveis}`}
               legenda={nomeDoMes}
             />
