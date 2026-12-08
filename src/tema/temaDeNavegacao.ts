@@ -9,9 +9,12 @@ export function criarTemaDeNavegacao(nome: NomeDoTema, cores: Cores): Theme {
   return {
     ...base,
     colors: {
-      primary: cores.destaqueTexto,
+      // Cor da seta de voltar e dos botões do cabeçalho. A barra de abas é a nossa
+      // (BarraDeAbas), então aqui "primary" só precisa ser neutra.
+      primary: cores.texto,
       background: cores.fundo,
-      card: cores.card,
+      // Fundo do cabeçalho: igual ao da tela, para o título parecer solto na página.
+      card: cores.fundo,
       text: cores.texto,
       border: cores.borda,
       notification: cores.perigo,

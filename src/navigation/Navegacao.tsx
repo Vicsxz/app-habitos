@@ -8,9 +8,18 @@ import { FormularioHabitoScreen } from '../screens/FormularioHabitoScreen';
 import { HojeScreen } from '../screens/HojeScreen';
 import { ProgressoScreen } from '../screens/ProgressoScreen';
 
+// Cabeçalho minimalista: título pequeno e centralizado, sem sombra.
+// O fundo e a cor da seta vêm do tema de navegação (temaDeNavegacao.ts).
+const OPCOES_DO_CABECALHO = {
+  headerShadowVisible: false,
+  headerTitleAlign: 'center',
+  headerTitleStyle: { fontSize: 17, fontWeight: '500' },
+} as const;
+
 const Abas = createBottomTabNavigator({
   // Troca a barra padrão pela nossa, flutuante e só com ícones.
   tabBar: (props) => <BarraDeAbas {...props} />,
+  screenOptions: OPCOES_DO_CABECALHO,
   screens: {
     Hoje: {
       screen: HojeScreen,
@@ -22,6 +31,7 @@ const Abas = createBottomTabNavigator({
 });
 
 const PilhaRaiz = createNativeStackNavigator({
+  screenOptions: { ...OPCOES_DO_CABECALHO, headerBackButtonDisplayMode: 'minimal' },
   screens: {
     Abas: {
       screen: Abas,
@@ -33,7 +43,7 @@ const PilhaRaiz = createNativeStackNavigator({
     },
     Arquivados: {
       screen: ArquivadosScreen,
-      options: { title: 'Hábitos arquivados' },
+      options: { title: 'Arquivados' },
     },
   },
 });
