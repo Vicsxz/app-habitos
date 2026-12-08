@@ -1,4 +1,5 @@
 import { StatusBar } from 'expo-status-bar';
+import * as SystemUI from 'expo-system-ui';
 import { useEffect, useMemo, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
@@ -15,6 +16,14 @@ type Estado = 'carregando' | 'pronto' | 'erro';
 function Conteudo() {
   const { nome, cores } = useTema();
   const temaDeNavegacao = useMemo(() => criarTemaDeNavegacao(nome, cores), [nome, cores]);
+
+  // Pinta o fundo da janela do Android com a cor do tema. Sem isso, o branco padrão
+  // aparece por um instante atrás das telas durante as transições (o "clarão" no escuro).
+  useEffect(() => {
+    SystemUI.setBackgroundColorAsync(cores.fundo).catch((erro) =>
+      console.error('Falha ao pintar o fundo da janela:', erro),
+    );
+  }, [cores.fundo]);
 
   return (
     <>
