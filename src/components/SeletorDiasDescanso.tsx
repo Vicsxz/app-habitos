@@ -1,5 +1,8 @@
+import { useMemo } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
+import { useTema } from '../hooks/useTema';
+import { RAIOS, type Cores } from '../tema/tema';
 import type { DiaDaSemana } from '../types/habitos';
 
 const DIAS: { valor: DiaDaSemana; letra: string; nome: string }[] = [
@@ -18,8 +21,11 @@ type Props = {
 };
 
 export function SeletorDiasDescanso({ selecionados, aoAlternar }: Props) {
+  const { cores } = useTema();
+  const estilos = useMemo(() => criarEstilos(cores), [cores]);
+
   return (
-    <View style={styles.linha}>
+    <View style={estilos.linha}>
       {DIAS.map((dia) => {
         const ativo = selecionados.includes(dia.valor);
         return (
@@ -29,9 +35,9 @@ export function SeletorDiasDescanso({ selecionados, aoAlternar }: Props) {
             accessibilityRole="button"
             accessibilityLabel={dia.nome}
             accessibilityState={{ selected: ativo }}
-            style={[styles.dia, ativo && styles.diaAtivo]}
+            style={[estilos.dia, ativo && estilos.diaAtivo]}
           >
-            <Text style={[styles.letra, ativo && styles.letraAtiva]}>{dia.letra}</Text>
+            <Text style={[estilos.letra, ativo && estilos.letraAtiva]}>{dia.letra}</Text>
           </Pressable>
         );
       })}
@@ -39,18 +45,20 @@ export function SeletorDiasDescanso({ selecionados, aoAlternar }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
-  linha: { flexDirection: 'row', justifyContent: 'space-between' },
-  dia: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    borderWidth: 1,
-    borderColor: '#9AA5B1',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  diaAtivo: { backgroundColor: '#4F7CAC', borderColor: '#4F7CAC' },
-  letra: { color: '#3E4C59' },
-  letraAtiva: { color: '#FFFFFF' },
-});
+function criarEstilos(cores: Cores) {
+  return StyleSheet.create({
+    linha: { flexDirection: 'row', justifyContent: 'space-between' },
+    dia: {
+      width: 40,
+      height: 40,
+      borderRadius: RAIOS.pilula,
+      borderWidth: 1,
+      borderColor: cores.borda,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    diaAtivo: { backgroundColor: cores.destaque, borderColor: cores.destaque },
+    letra: { fontWeight: '500', color: cores.textoSecundario },
+    letraAtiva: { color: cores.textoSobreDestaque },
+  });
+}
