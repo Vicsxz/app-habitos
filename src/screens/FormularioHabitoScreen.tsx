@@ -1,10 +1,13 @@
+import { Ionicons } from '@expo/vector-icons';
 import { useNavigation, type StaticScreenProps } from '@react-navigation/native';
-import { useEffect, useState } from 'react';
-import { Alert, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { useEffect, useMemo, useState } from 'react';
+import { Alert, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { SeletorDiasDescanso } from '../components/SeletorDiasDescanso';
+import { useTema } from '../hooks/useTema';
 import { descansoRepository } from '../repositories/descansoRepository';
 import { habitoRepository } from '../repositories/habitoRepository';
+import { ESPACOS, RAIOS, type Cores } from '../tema/tema';
 import type { DiaDaSemana } from '../types/habitos';
 import { hoje } from '../utils/datas';
 
@@ -16,6 +19,8 @@ function mesmosDias(a: DiaDaSemana[], b: DiaDaSemana[]) {
 
 export function FormularioHabitoScreen({ route }: Props) {
   const navigation = useNavigation();
+  const { cores } = useTema();
+  const estilos = useMemo(() => criarEstilos(cores), [cores]);
   const habitoId = route.params?.habitoId;
   const editando = habitoId !== undefined;
 
@@ -84,68 +89,115 @@ export function FormularioHabitoScreen({ route }: Props) {
   }
 
   return (
-    <View style={styles.container}>
-      <Text style={styles.rotulo}>Nome</Text>
-      <TextInput
-        style={styles.campo}
-        value={nome}
-        onChangeText={setNome}
-        placeholder="Ex.: Ler 20 minutos"
-      />
+    <ScrollView
+      style={estilos.container}
+      contentContainerStyle={estilos.conteudo}
+      keyboardShouldPersistTaps="handled"
+    >
+      <View style={estilos.card}>
+        <View style={estilos.cabecalho}>
+          <Ionicons name="create-outline" size={20} color={cores.destaqueTexto} />
+          <Text style={estilos.rotulo}>Nome</Text>
+        </View>
+        <TextInput
+          style={estilos.campo}
+          value={nome}
+          onChangeText={setNome}
+          placeholder="Ex.: Ler 20 minutos"
+          placeholderTextColor={cores.textoSuave}
+          accessibilityLabel="Nome do hábito"
+        />
+      </View>
 
-      <Text style={styles.rotulo}>Dias de descanso</Text>
-      <SeletorDiasDescanso selecionados={diasDescanso} aoAlternar={alternarDia} />
-      {editando && (
-        <Text style={styles.nota}>
-          A mudança vale a partir de hoje. Os dias anteriores continuam como estavam.
-        </Text>
+      <View style={estilos.card}>
+        <View style={estilos.cabecalho}>
+          <Ionicons name="moon-outline" size={20} color={cores.destaqueTexto} />
+          <Text style={estilos.rotulo}>Dias de descanso</Text>
+        </View>
+        <SeletorDiasDescanso selecionados={diasDescanso} aoAlternar={alternarDia} />
+        {editando && (
+          <View style={estilos.linhaDeNota}>
+            <Ionicons name="information-circle-outline" size={18} color={cores.textoSuave} />
+            <Text style={estilos.nota}>
+              A mudança vale a partir de hoje. Os dias anteriores continuam como estavam.
+            </Text>
+          </View>
+        )}
+      </View>
+
+      {erro && (
+        <View style={estilos.linhaDeErro}>
+          <Ionicons name="alert-circle-outline" size={18} color={cores.perigo} />
+          <Text style={estilos.erro}>{erro}</Text>
+        </View>
       )}
 
-      {erro && <Text style={styles.erro}>{erro}</Text>}
-
-      <Pressable style={styles.botao} onPress={salvar} accessibilityRole="button">
-        <Text style={styles.textoBotao}>Salvar</Text>
+      <Pressable style={estilos.botao} onPress={salvar} accessibilityRole="button">
+        <Ionicons name="checkmark" size={22} color={cores.textoSobreDestaque} />
+        <Text style={estilos.textoBotao}>Salvar</Text>
       </Pressable>
 
       {editando && (
         <Pressable
-          style={styles.botaoSecundario}
+          style={estilos.botaoSecundario}
           onPress={confirmarArquivamento}
           accessibilityRole="button"
         >
-          <Text style={styles.textoSecundario}>Arquivar hábito</Text>
+          <Ionicons name="archive-outline" size={20} color={cores.textoSecundario} />
+          <Text style={estilos.textoSecundario}>Arquivar hábito</Text>
         </Pressable>
       )}
-    </View>
+    </ScrollView>
   );
 }
 
-const styles = StyleSheet.create({
-  container: { flex: 1, padding: 24, gap: 12, backgroundColor: '#FFFFFF' },
-  rotulo: { fontSize: 16, fontWeight: '600', marginTop: 8 },
-  campo: {
-    borderWidth: 1,
-    borderColor: '#9AA5B1',
-    borderRadius: 8,
-    padding: 12,
-    fontSize: 16,
-  },
-  nota: { fontSize: 13, color: '#7B8794' },
-  erro: { color: '#B23A48' },
-  botao: {
-    marginTop: 16,
-    backgroundColor: '#4F7CAC',
-    borderRadius: 8,
-    padding: 14,
-    alignItems: 'center',
-  },
-  textoBotao: { color: '#FFFFFF', fontSize: 16, fontWeight: '600' },
-  botaoSecundario: {
-    borderWidth: 1,
-    borderColor: '#9AA5B1',
-    borderRadius: 8,
-    padding: 14,
-    alignItems: 'center',
-  },
-  textoSecundario: { color: '#52606D', fontSize: 16 },
-});
+function criarEstilos(cores: Cores) {
+  return StyleSheet.create({
+    container: { flex: 1, backgroundColor: cores.fundo },
+    conteudo: { padding: ESPACOS.xl, gap: ESPACOS.lg },
+    card: {
+      padding: ESPACOS.xl,
+      gap: ESPACOS.lg,
+      backgroundColor: cores.card,
+      borderRadius: RAIOS.card,
+      borderWidth: 1,
+      borderColor: cores.borda,
+    },
+    cabecalho: { flexDirection: 'row', alignItems: 'center', gap: ESPACOS.sm },
+    rotulo: { fontSize: 16, fontWeight: '600', color: cores.texto },
+    campo: {
+      borderWidth: 1,
+      borderColor: cores.borda,
+      borderRadius: RAIOS.medio,
+      padding: ESPACOS.md,
+      fontSize: 16,
+      color: cores.texto,
+      backgroundColor: cores.fundo,
+    },
+    linhaDeNota: { flexDirection: 'row', alignItems: 'flex-start', gap: ESPACOS.sm },
+    nota: { flex: 1, fontSize: 13, color: cores.textoSuave },
+    linhaDeErro: { flexDirection: 'row', alignItems: 'center', gap: ESPACOS.sm },
+    erro: { flex: 1, color: cores.perigo },
+    botao: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: ESPACOS.sm,
+      padding: 14,
+      backgroundColor: cores.destaque,
+      borderRadius: RAIOS.pilula,
+    },
+    textoBotao: { fontSize: 16, fontWeight: '600', color: cores.textoSobreDestaque },
+    botaoSecundario: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: ESPACOS.sm,
+      padding: 14,
+      borderRadius: RAIOS.pilula,
+      borderWidth: 1,
+      borderColor: cores.borda,
+    },
+    textoSecundario: { fontSize: 16, color: cores.textoSecundario },
+  });
+}
