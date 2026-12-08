@@ -1,6 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Animated, Easing, StyleSheet, Text, View } from 'react-native';
 import Svg, { Circle } from 'react-native-svg';
+
+import { useTema } from '../hooks/useTema';
+import { ESPACOS, type Cores } from '../tema/tema';
 
 export const DURACAO_DA_ANIMACAO = 700;
 
@@ -22,6 +25,9 @@ export function AnelDeProgresso({
   tamanho = 120,
   espessura = 12,
 }: Props) {
+  const { cores } = useTema();
+  const estilos = useMemo(() => criarEstilos(cores), [cores]);
+
   const limitado = Math.min(1, Math.max(0, progresso));
   const raio = (tamanho - espessura) / 2;
   const circunferencia = 2 * Math.PI * raio;
@@ -52,7 +58,7 @@ export function AnelDeProgresso({
 
   return (
     <View
-      style={styles.container}
+      style={estilos.container}
       accessible
       accessibilityLabel={`${legenda ?? 'Progresso'}: ${textoCentral} dias`}
     >
@@ -62,7 +68,7 @@ export function AnelDeProgresso({
             cx={centro}
             cy={centro}
             r={raio}
-            stroke="#E4E7EB"
+            stroke={cores.trilhaDoAnel}
             strokeWidth={espessura}
             fill="none"
           />
@@ -70,7 +76,7 @@ export function AnelDeProgresso({
             cx={centro}
             cy={centro}
             r={raio}
-            stroke="#4F7CAC"
+            stroke={cores.destaque}
             strokeWidth={espessura}
             fill="none"
             strokeDasharray={circunferencia}
@@ -81,26 +87,28 @@ export function AnelDeProgresso({
             opacity={opacidade}
           />
         </Svg>
-        <View style={styles.centro}>
-          <Text style={styles.texto}>{textoCentral}</Text>
+        <View style={estilos.centro}>
+          <Text style={estilos.texto}>{textoCentral}</Text>
         </View>
       </View>
-      {legenda && <Text style={styles.legenda}>{legenda}</Text>}
+      {legenda && <Text style={estilos.legenda}>{legenda}</Text>}
     </View>
   );
 }
 
-const styles = StyleSheet.create({
-  container: { alignItems: 'center', gap: 8 },
-  centro: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  texto: { fontSize: 22, fontWeight: '600', color: '#1F2933' },
-  legenda: { fontSize: 13, color: '#7B8794' },
-});
+function criarEstilos(cores: Cores) {
+  return StyleSheet.create({
+    container: { alignItems: 'center', gap: ESPACOS.sm },
+    centro: {
+      position: 'absolute',
+      top: 0,
+      left: 0,
+      right: 0,
+      bottom: 0,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    texto: { fontSize: 22, fontWeight: '600', color: cores.texto },
+    legenda: { fontSize: 13, color: cores.textoSuave },
+  });
+}
