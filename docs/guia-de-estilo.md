@@ -1,23 +1,49 @@
 # Guia de estilo
 
-Direção visual da reestilização, anotada antes de começar.
+Direção visual do app. Começou como anotação antes da reestilização e agora registra o que foi aplicado.
 
-## Decisões
+## Princípios
 
-- **Cores:** manter o branco e o azul atuais, com modo claro e escuro.
-- **Barra de navegação:** flutuante, em forma de pílula, só com ícones e o ícone da aba atual em destaque. O fundo acompanha o tema: clara no modo claro e escura no modo escuro.
-- **Cards:** cantos bem arredondados e sombra suave.
+- **Cores:** branco e azul, com modo claro e escuro. Em Ajustes dá para escolher Automático (segue o celular), Claro ou Escuro.
 - **Menos texto, mais ícones:** botões de ação circulares com ícone. Todo botão só de ícone mantém o rótulo de acessibilidade, e o texto fica onde o ícone for ambíguo.
+- **Cards grandes e bem separados:** cantos de 24 de raio e espaço generoso entre eles.
+- **Sem sombras:** cards e barra se separam do fundo pelo tom e por uma borda fina de 1 px.
 
-## Direção
+## Cores
 
-- Barra afastada das bordas, com o fundo do tema atual. No modo claro ela precisa de uma sombra suave ou de um tom um pouco diferente do fundo para não se perder.
-- Botão principal circular, maior que os secundários e na cor de destaque.
-- Cabeçalho simples: título, subtítulo curto e pequenos botões redondos no canto.
-- Selos pequenos e arredondados para informações curtas.
+Ficam em `src/tema/tema.ts`. As telas nunca escrevem cor direto: leem de `useTema()`, e o app inteiro troca de modo de uma vez.
+
+| Função                  | Claro     | Escuro    |
+| ----------------------- | --------- | --------- |
+| Fundo                   | `#F4F6F9` | `#12171D` |
+| Card                    | `#FFFFFF` | `#1C232B` |
+| Barra de navegação      | `#FFFFFF` | `#242D37` |
+| Texto                   | `#1F2933` | `#E8ECF0` |
+| Texto secundário        | `#52606D` | `#B4BEC9` |
+| Texto suave             | `#7B8794` | `#8795A3` |
+| Borda                   | `#E4E7EB` | `#2E3945` |
+| Destaque (botões, anel) | `#4F7CAC` | `#4F7CAC` |
+| Destaque em texto/ícone | `#4F7CAC` | `#8DB1D9` |
+| Destaque suave          | `#E3ECF5` | `#1E2E40` |
+| Perigo (excluir)        | `#C0392B` | `#E57373` |
+
+O azul exato `#4F7CAC` fica nos botões, no anel de progresso, no botão `+` e no card de saudação. Texto e ícones azuis usam o "destaque em texto/ícone": no escuro ele é mais claro, porque o azul exato teria pouco contraste sobre o fundo escuro.
+
+## Componentes e telas
+
+- **Barra de navegação:** pílula flutuante, só com ícones. A aba ativa tem o ícone preenchido e um fundo azul suave. Ela ocupa o espaço abaixo do conteúdo (não fica por cima dele), e o fundo acompanha o tema.
+- **Hoje:** sem cabeçalho. No topo, um card azul com a data, a saudação e o nome, e um card com a hora em 24 h, que atualiza a cada minuto. Os hábitos são cards grandes com um círculo de check à direita: tocar marca, segurar edita. O botão `+` é circular.
+- **Progresso:** um card por hábito. Os dias são ícones (círculo com check, círculo vazio, círculo azul para hoje e lua para descanso), e tocar no nome abre o anel do mês.
+- **Arquivados:** botões circulares de restaurar (azul suave) e de excluir (vermelho suave). A exclusão definitiva abre um modal próprio, centralizado, que sobe com o teclado e só libera o botão depois de digitar o nome do hábito.
+- **Formulário e Ajustes:** cards com ícone nos rótulos e botões em formato de pílula.
+
+## No código
+
+- Cada tela e componente monta os estilos com `criarEstilos(cores)` dentro de um `useMemo`, recalculado só quando o tema muda.
+- Raios e espaçamentos vêm de `RAIOS` e `ESPACOS`, em `src/tema/tema.ts`.
 
 ## Em aberto
 
-- Cores do modo escuro.
-- Fonte dos títulos (talvez uma serifada).
-- Detalhes das demais telas.
+- Títulos das telas: reformular os cabeçalhos e decidir a fonte dos títulos (talvez uma serifada).
+- Uma cor de sucesso (verde) no tema. Hoje o "Salvo." em Ajustes usa o azul.
+- Conteúdo passando por baixo da barra flutuante, como refinamento opcional.
