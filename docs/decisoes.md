@@ -26,6 +26,23 @@ Decisões que moldaram o projeto. O contexto geral vem primeiro, depois as decis
 - Algumas escolhas podem não servir a todo mundo, e tudo bem: o objetivo é um app que eu realmente use.
 - Usar o app no dia a dia gera feedback real para melhorar o projeto.
 
+## 2026-12-08: cabeçalho minimalista e ajustes de fluidez
+
+**Decisão:**
+
+- Os títulos das telas ficam pequenos e centralizados, com o fundo da tela e sem sombra, em vez de títulos grandes ou fonte serifada. A referência que escolhi pedia um título discreto, então a fonte do app basta.
+- O cabeçalho continua sendo o do React Navigation, só estilizado pelo tema. Assim o botão e o gesto de voltar do Android seguem funcionando.
+- O anel do mês passa a fechar na hora. A espera de 700 ms para ele esvaziar com animação era código meu, não limitação do celular, e incomodava.
+- O fundo da janela do Android é pintado com a cor do tema (`expo-system-ui`). Sem isso, o branco padrão aparecia por um instante atrás das telas que abrem por cima (Arquivados e formulário) e dava um clarão no modo escuro.
+
+**Por quê:**
+
+- Quem mede a fluidez sou eu, usando o app. O que não se vê a olho nu (por exemplo, os campos do formulário que enchem uma fração de segundo depois) não vale a complexidade de corrigir.
+
+**Consequências:**
+
+- O Expo Go roda em modo de desenvolvimento e é mais lento que o app final. A medida certa de desempenho só vem com o development build.
+
 ## 2026-12-08: reestilização com tema claro e escuro
 
 **Decisão:**
