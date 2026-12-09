@@ -1,7 +1,11 @@
+import { Ionicons } from '@expo/vector-icons';
+import { DateTimePickerAndroid } from '@react-native-community/datetimepicker';
 import { useNavigation } from '@react-navigation/native';
+import { format, set } from 'date-fns';
 import { useEffect, useMemo, useState } from 'react';
-import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Pressable, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
 
+import { useLembrete } from '../hooks/useLembrete';
 import { useTema } from '../hooks/useTema';
 import { configuracoesRepository } from '../repositories/configuracoesRepository';
 import { ESPACOS, RAIOS, type Cores, type PreferenciaDeTema } from '../tema/tema';
@@ -16,6 +20,7 @@ export function AjustesScreen() {
   const navigation = useNavigation();
   const { cores, preferencia, definirPreferencia } = useTema();
   const estilos = useMemo(() => criarEstilos(cores), [cores]);
+  const { configuracao, ocupado, aviso, alternar, mudarHorario } = useLembrete();
 
   const [nome, setNome] = useState('');
   const [salvo, setSalvo] = useState(false);
@@ -42,6 +47,28 @@ export function AjustesScreen() {
       setSalvo(false);
       setErro(e instanceof Error ? e.message : 'Não foi possível salvar o nome.');
     }
+  }
+
+  const lembreteAtivo = configuracao?.ativo ?? false;
+  const horarioDoLembrete = configuracao
+    ? set(new Date(), {
+        hours: configuracao.horario.hora,
+        minutes: configuracao.horario.minuto,
+        seconds: 0,
+        milliseconds: 0,
+      })
+    : null;
+
+  function escolherHorario() {
+    if (!horarioDoLembrete) return;
+    DateTimePickerAndroid.open({
+      value: horarioDoLembrete,
+      mode: 'time',
+      is24Hour: true,
+      onValueChange: (_evento, data) => {
+        mudarHorario({ hora: data.getHours(), minuto: data.getMinutes() });
+      },
+    });
   }
 
   return (
@@ -88,6 +115,41 @@ export function AjustesScreen() {
           })}
         </View>
         <Text style={estilos.nota}>Automático segue o modo claro ou escuro do celular.</Text>
+      </View>
+
+      <View style={estilos.card}>
+        <View style={estilos.linhaDoLembrete}>
+          <View style={estilos.textosDoLembrete}>
+            <Text style={estilos.rotulo}>Lembrete diário</Text>
+            <Text style={estilos.nota}>
+              Um aviso por dia, só nos dias em que algum hábito não está de descanso.
+            </Text>
+          </View>
+          <Switch
+            value={lembreteAtivo}
+            onValueChange={alternar}
+            disabled={!configuracao || ocupado}
+            trackColor={{ false: cores.borda, true: cores.destaque }}
+            thumbColor={cores.textoSobreDestaque}
+            accessibilityLabel="Lembrete diário"
+          />
+        </View>
+
+        {lembreteAtivo && horarioDoLembrete && (
+          <Pressable
+            style={estilos.linhaDeHorario}
+            onPress={escolherHorario}
+            disabled={ocupado}
+            accessibilityRole="button"
+            accessibilityLabel={`Horário do lembrete: ${format(horarioDoLembrete, 'HH:mm')}. Toque para alterar`}
+          >
+            <Ionicons name="time-outline" size={20} color={cores.destaqueTexto} />
+            <Text style={estilos.textoDoHorario}>Horário</Text>
+            <Text style={estilos.valorDoHorario}>{format(horarioDoLembrete, 'HH:mm')}</Text>
+          </Pressable>
+        )}
+
+        {aviso && <Text style={estilos.erro}>{aviso}</Text>}
       </View>
 
       <Pressable
@@ -145,6 +207,20 @@ function criarEstilos(cores: Cores) {
     opcaoSelecionada: { backgroundColor: cores.destaque, borderColor: cores.destaque },
     textoOpcao: { fontSize: 14, fontWeight: '600', color: cores.textoSecundario },
     textoOpcaoSelecionada: { color: cores.textoSobreDestaque },
+    linhaDoLembrete: { flexDirection: 'row', alignItems: 'center', gap: ESPACOS.md },
+    textosDoLembrete: { flex: 1, gap: ESPACOS.xs },
+    linhaDeHorario: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: ESPACOS.sm,
+      padding: ESPACOS.md,
+      borderWidth: 1,
+      borderColor: cores.borda,
+      borderRadius: RAIOS.medio,
+      backgroundColor: cores.fundo,
+    },
+    textoDoHorario: { flex: 1, fontSize: 15, color: cores.textoSecundario },
+    valorDoHorario: { fontSize: 16, fontWeight: '600', color: cores.destaqueTexto },
     botaoSecundario: {
       borderWidth: 1,
       borderColor: cores.destaqueTexto,
