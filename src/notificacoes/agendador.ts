@@ -37,9 +37,6 @@ export async function agendarLembretes(horario: Horario): Promise<number> {
       Notifications.scheduleNotificationAsync({
         content: { title: lembrete.titulo, body: lembrete.corpo },
         trigger: {
-          // O ESLint não enxerga este export do expo-notifications (falso positivo,
-          // o mesmo do canal.ts); o TypeScript o reconhece.
-          // eslint-disable-next-line import/namespace
           type: Notifications.SchedulableTriggerInputTypes.DATE,
           date: lembrete.quando,
           channelId: CANAL_LEMBRETE,
