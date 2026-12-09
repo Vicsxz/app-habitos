@@ -34,17 +34,19 @@ export function useLembrete() {
     setAviso(null);
     setOcupado(true);
 
+    // A tela muda já. O Switch só mostra o que o estado diz: se o estado esperasse
+    // a permissão e o agendamento, o Switch voltaria ao valor antigo nesse intervalo.
+    setConfiguracao(nova);
+
     try {
       if (nova.ativo && !anterior.ativo) {
         await configurarNotificacoes();
         if (!(await garantirPermissao())) {
+          setConfiguracao(anterior);
           setAviso(AVISO_SEM_PERMISSAO);
           return;
         }
       }
-
-      // Atualiza a tela na hora; agendar 30 lembretes leva alguns segundos.
-      setConfiguracao(nova);
 
       if (nova.ativo) {
         await agendarLembretes(nova.horario);
