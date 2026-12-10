@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "app-habitos",
+    "name": "Hábitos",
     "slug": "app-habitos",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -11,10 +11,9 @@
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
-        "monochromeImage": "./assets/android-icon-monochrome.png"
+        "backgroundColor": "#12171D",
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "monochromeImage": "./assets/adaptive-icon.png"
       },
       "predictiveBackGestureEnabled": false,
       "package": "com.apphabitos.app"
@@ -22,7 +21,22 @@
     "web": {
       "favicon": "./assets/favicon.png"
     },
-    "plugins": ["expo-sqlite", "@react-native-community/datetimepicker"],
+    "plugins": [
+      "expo-sqlite",
+      "@react-native-community/datetimepicker",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 200,
+          "backgroundColor": "#F4F6F9",
+          "dark": {
+            "image": "./assets/splash-icon-dark.png",
+            "backgroundColor": "#12171D"
+          }
+        }
+      ]
+    ],
     "extra": {
       "eas": {
         "projectId": "24ce98ca-c550-4f82-9be4-e8af9baac1dc"
