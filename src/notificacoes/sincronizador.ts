@@ -16,5 +16,7 @@ export async function sincronizarLembretes(): Promise<void> {
   if (!permissao.granted) return;
 
   await configurarNotificacoes();
-  await agendarLembretes(configuracao.horario);
+  const total = await agendarLembretes(configuracao.horario);
+
+  if (__DEV__) console.log('[lembretes] janela renovada:', total);
 }

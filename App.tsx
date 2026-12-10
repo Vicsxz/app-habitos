@@ -1,11 +1,12 @@
 import { StatusBar } from 'expo-status-bar';
 import * as SystemUI from 'expo-system-ui';
 import { useEffect, useMemo, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { AppState, StyleSheet, Text, View } from 'react-native';
 
 import { iniciarBanco } from './src/database';
 import { useTema } from './src/hooks/useTema';
 import { Navegacao } from './src/navigation/Navegacao';
+import { sincronizarLembretes } from './src/notificacoes/sincronizador';
 import { configuracoesRepository } from './src/repositories/configuracoesRepository';
 import type { PreferenciaDeTema } from './src/tema/tema';
 import { criarTemaDeNavegacao } from './src/tema/temaDeNavegacao';
@@ -49,6 +50,25 @@ export default function App() {
         setEstado('erro');
       });
   }, []);
+
+  // Com o banco pronto, renova a janela de lembretes ao abrir o app e sempre que ele
+  // volta do segundo plano. Assim os 30 dias de lembretes nunca acabam para quem usa o app.
+  useEffect(() => {
+    if (estado !== 'pronto') return;
+
+    const sincronizar = () => {
+      sincronizarLembretes().catch((erro) =>
+        console.error('Falha ao sincronizar os lembretes:', erro),
+      );
+    };
+
+    sincronizar();
+    const assinatura = AppState.addEventListener('change', (novoEstado) => {
+      if (novoEstado === 'active') sincronizar();
+    });
+
+    return () => assinatura.remove();
+  }, [estado]);
 
   if (estado !== 'pronto') {
     return (
