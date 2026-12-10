@@ -1,3 +1,4 @@
+import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import * as SystemUI from 'expo-system-ui';
 import { useEffect, useMemo, useState } from 'react';
@@ -11,6 +12,11 @@ import { configuracoesRepository } from './src/repositories/configuracoesReposit
 import type { PreferenciaDeTema } from './src/tema/tema';
 import { criarTemaDeNavegacao } from './src/tema/temaDeNavegacao';
 import { TemaProvider } from './src/tema/TemaProvider';
+
+// Mantém a splash nativa na tela até o banco e o tema carregarem.
+SplashScreen.preventAutoHideAsync().catch((erro) =>
+  console.error('Falha ao segurar a splash:', erro),
+);
 
 type Estado = 'carregando' | 'pronto' | 'erro';
 
@@ -51,6 +57,12 @@ export default function App() {
       });
   }, []);
 
+  // Esconde a splash quando o carregamento termina, com sucesso ou com erro.
+  useEffect(() => {
+    if (estado === 'carregando') return;
+    SplashScreen.hideAsync().catch((erro) => console.error('Falha ao esconder a splash:', erro));
+  }, [estado]);
+
   // Com o banco pronto, renova a janela de lembretes ao abrir o app e sempre que ele
   // volta do segundo plano. Assim os 30 dias de lembretes nunca acabam para quem usa o app.
   useEffect(() => {
@@ -70,12 +82,13 @@ export default function App() {
     return () => assinatura.remove();
   }, [estado]);
 
-  if (estado !== 'pronto') {
+  // Enquanto carrega, a splash nativa continua na tela; não há nada para desenhar.
+  if (estado === 'carregando') return null;
+
+  if (estado === 'erro') {
     return (
       <View style={styles.container}>
-        <Text>
-          {estado === 'carregando' ? 'Preparando o banco...' : 'Não foi possível abrir o banco.'}
-        </Text>
+        <Text>Não foi possível abrir o banco.</Text>
         <StatusBar style="auto" />
       </View>
     );
