@@ -8,17 +8,34 @@ import { hoje } from '../utils/datas';
 import { CANAL_LEMBRETE } from './canal';
 import { planejarLembretes, type Horario } from './planejador';
 
+let filaDeTarefas: Promise<unknown> = Promise.resolve();
+
+/**
+ * Executa as tarefas de agendamento uma de cada vez, na ordem em que chegaram.
+ * Evita que duas rodadas de "cancelar e agendar" se misturem.
+ */
+function naFila<T>(tarefa: () => Promise<T>): Promise<T> {
+  const resultado = filaDeTarefas.then(tarefa);
+  // A fila continua andando mesmo se esta tarefa falhar; quem chamou recebe o erro.
+  filaDeTarefas = resultado.catch(() => undefined);
+  return resultado;
+}
+
 /** Cancela todos os lembretes agendados. O app só agenda lembretes, então pode cancelar tudo. */
-export async function cancelarLembretes(): Promise<void> {
-  await Notifications.cancelAllScheduledNotificationsAsync();
+export function cancelarLembretes(): Promise<void> {
+  return naFila(() => Notifications.cancelAllScheduledNotificationsAsync());
 }
 
 /**
  * Refaz a agenda: cancela o que existia e agenda de novo os próximos dias.
  * Devolve quantos lembretes foram agendados.
  */
-export async function agendarLembretes(horario: Horario): Promise<number> {
-  await cancelarLembretes();
+export function agendarLembretes(horario: Horario): Promise<number> {
+  return naFila(() => refazerAgenda(horario));
+}
+
+async function refazerAgenda(horario: Horario): Promise<number> {
+  await Notifications.cancelAllScheduledNotificationsAsync();
 
   const habitos = await habitoRepository.listarAtivos();
   const regras = await Promise.all(
