@@ -26,6 +26,27 @@ Decisões que moldaram o projeto. O contexto geral vem primeiro, depois as decis
 - Algumas escolhas podem não servir a todo mundo, e tudo bem: o objetivo é um app que eu realmente use.
 - Usar o app no dia a dia gera feedback real para melhorar o projeto.
 
+## 2026-12-10: lembrete diário com notificações locais agendadas
+
+**Decisão:** o lembrete é uma notificação local por dia, agendada por data (e não um alarme que se repete), numa janela de 30 dias. A janela é refeita toda vez que o app abre e quando volta do segundo plano.
+
+**Por quê:**
+
+- Um alarme repetido não consegue pular os dias em que todos os hábitos ativos estão de descanso. Agendando dia a dia, o app só avisa nos dias em que algum hábito não descansa.
+- Uma janela de 30 dias evita agendar notificações sem fim, e renovar ao abrir o app a mantém sempre cheia para quem usa o app.
+- Há dois textos, sem cobrança, que alternam. A escolha usa a data do calendário (e não um contador), então reagendar não muda o texto de um dia.
+- A permissão só é pedida quando eu ligo o lembrete em Ajustes. A renovação automática nunca abre o diálogo: se a permissão foi retirada, ela simplesmente não agenda.
+- Os agendamentos entram numa fila, uma tarefa por vez, para que "cancelar e agendar" vindos de Ajustes e da renovação não se misturem.
+
+**Development build:** o Expo Go não conseguiu criar o canal de notificações do Android (erro na criação do canal), então passei para um development build gerado na nuvem do EAS (id `com.apphabitos.app`). Ele tem o próprio banco, separado do Expo Go.
+
+**Limitações conhecidas:**
+
+- A janela só é refeita ao abrir o app ou mexer nos Ajustes. Criar o primeiro hábito ou mudar os dias de descanso só vale para os lembretes na próxima abertura do app.
+- Se o app ficar mais de 30 dias sem abrir, os lembretes acabam.
+- Se a permissão for retirada depois, o interruptor continua ligado, mas nada é agendado.
+- A economia de bateria do Android pode atrasar notificações em alguns aparelhos. No meu celular, o lembrete chegou com o app totalmente fechado.
+
 ## 2026-12-08: cabeçalho minimalista e ajustes de fluidez
 
 **Decisão:**

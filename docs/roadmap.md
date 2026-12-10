@@ -34,9 +34,10 @@ Ordem de execução. Cada item vira uma branch curta e commits pequenos.
 - [x] Reestilização visual: guia de estilo, tema claro e escuro, barra flutuante e todas as telas no tema (`feat/tema`, `feat/barra-flutuante`, `feat/tema-tela-*`)
 - [x] Títulos das telas: cabeçalhos e fonte dos títulos (`feat/titulos-das-telas`)
 - [x] Desempenho: fechar o anel sem atraso e recarregar menos (`perf/fluidez`)
+- [x] Development build: app Android próprio gerado no EAS, necessário para as notificações e para o uso diário
+- [x] Lembrete diário: notificação local com liga/desliga e horário em Ajustes, janela de 30 dias renovada ao abrir o app (`feat/lembrete-diario`)
 
-## Adiado
+## Próximos passos
 
-- [ ] Development build: app Android próprio, também necessário para o uso diário
-- [ ] Lembrete diário: notificação local com liga/desliga e horário em Ajustes (`feat/lembrete-diario`). Bloqueado pelo Expo Go, veja `docs/decisoes.md` (2026-12-05)
-- [ ] README final com prints ou GIF (`docs/readme-final`), depois do development build
+- [ ] Identidade visual: logo (lua minimalista), ícone do app, ícone adaptativo do Android e tela de carregamento (`feat/identidade-visual`). Exige um novo development build no EAS
+- [ ] README final com prints ou GIF (`docs/readme-final`), depois da identidade visual
