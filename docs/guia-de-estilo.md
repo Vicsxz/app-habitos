@@ -35,8 +35,16 @@ O azul exato `#4F7CAC` fica nos botões, no anel de progresso, no botão `+` e n
 - **Hoje:** sem cabeçalho. No topo, um card azul com a data, a saudação e o nome, e um card com a hora em 24 h, que atualiza a cada minuto. Os hábitos são cards grandes com um círculo de check à direita: tocar marca, segurar edita. O botão `+` é circular.
 - **Progresso:** um card por hábito. Os dias são ícones (círculo com check, círculo vazio, círculo azul para hoje e lua para descanso), e tocar no nome abre o anel do mês.
 - **Arquivados:** botões circulares de restaurar (azul suave) e de excluir (vermelho suave). A exclusão definitiva abre um modal próprio, centralizado, que sobe com o teclado e só libera o botão depois de digitar o nome do hábito.
-- **Formulário e Ajustes:** cards com ícone nos rótulos e botões em formato de pílula.
+- **Formulário e Ajustes:** cards com ícone nos rótulos e botões em formato de pílula. Em Ajustes há também o cartão do lembrete diário: um interruptor e, quando ligado, o horário escolhido no relógio do Android.
 - **Cabeçalhos:** minimalistas, com título pequeno e centralizado, seta de voltar em cor neutra, sem sombra e com o mesmo fundo da tela. A tela Hoje não tem cabeçalho.
+
+## Identidade visual
+
+- **Logo:** uma lua crescente, o mesmo símbolo dos dias de descanso. Combina com a ideia do app: constância sem culpa.
+- **Ícone:** lua `#8DB1D9` sobre o fundo escuro `#12171D`. O nome embaixo do ícone no celular é "Hábitos".
+- **Ícone adaptativo do Android:** só a lua, com fundo `#12171D`. Ela fica pequena e centralizada, na zona segura, porque o sistema recorta o ícone (em círculo, por exemplo). O mesmo desenho serve de ícone temático do Android 13+.
+- **Tela de carregamento (splash):** segue o tema do celular. No claro, fundo `#F4F6F9` com a lua `#4F7CAC`. No escuro, fundo `#12171D` com a lua `#8DB1D9`. O app segura a splash até o banco e o tema carregarem, então não aparece tela intermediária.
+- **Arquivos:** os desenhos-fonte são os SVGs em `assets/logo/`. Os PNGs de `assets/` são gerados por `scripts/gerar-icones.sh`, que precisa do `rsvg-convert` (`sudo apt install librsvg2-bin`). Para mudar cor ou tamanho da lua, edita-se o SVG e roda-se o script.
 
 ## No código
 

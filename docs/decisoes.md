@@ -26,6 +26,23 @@ Decisões que moldaram o projeto. O contexto geral vem primeiro, depois as decis
 - Algumas escolhas podem não servir a todo mundo, e tudo bem: o objetivo é um app que eu realmente use.
 - Usar o app no dia a dia gera feedback real para melhorar o projeto.
 
+## 2026-12-11: identidade visual, ícone e tela de carregamento
+
+**Decisão:** o logo é uma lua crescente minimalista, o ícone usa a lua clara sobre fundo escuro, e a splash segue o tema do celular. O nome do app no celular passou a ser "Hábitos", e o app segura a splash até o banco carregar.
+
+**Por quê:**
+
+- A lua já é o símbolo dos dias de descanso no app, e a proposta do projeto é constância sem culpa.
+- Entre três propostas (lua sobre azul, lua com ponto e lua no escuro), escolhi a lua no escuro.
+- A splash segue o tema para não haver clarão branco ao abrir no modo escuro. Antes o app mostrava o texto "Preparando o banco..." depois da splash. Agora a splash nativa fica na tela até o carregamento terminar, e esse texto saiu.
+- O ícone adaptativo tem só a lua pequena e centralizada, porque o Android recorta o ícone em formatos diferentes de aparelho para aparelho.
+- Os PNGs são gerados a partir de SVGs por um script, para que a mudança de cor ou tamanho seja refeita em um comando e o processo seja reaproveitado nos próximos apps da série.
+- O nome do app mudou de `app-habitos` para "Hábitos" porque é o texto que o celular mostra embaixo do ícone. O `slug` continua o mesmo, pois liga o projeto ao EAS.
+
+**Como testar:** a splash e o ícone novos só aparecem num build nativo novo, e o `expo-dev-client` mexe na splash do development build. Por isso testei num build `preview` do EAS, que é um app independente, sem o Metro. Ele foi instalado por cima do development build, porque os dois têm o mesmo id (`com.apphabitos.app`).
+
+**Consequência:** o celular passou a ter o preview, sem recarga ao vivo. Para voltar a programar com recarga ao vivo, é preciso reinstalar o development build ou criar um perfil com id separado.
+
 ## 2026-12-10: lembrete diário com notificações locais agendadas
 
 **Decisão:** o lembrete é uma notificação local por dia, agendada por data (e não um alarme que se repete), numa janela de 30 dias. A janela é refeita toda vez que o app abre e quando volta do segundo plano.

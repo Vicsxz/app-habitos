@@ -39,5 +39,5 @@ Ordem de execução. Cada item vira uma branch curta e commits pequenos.
 
 ## Próximos passos
 
-- [ ] Identidade visual: logo (lua minimalista), ícone do app, ícone adaptativo do Android e tela de carregamento (`feat/identidade-visual`). Exige um novo development build no EAS
+- [x] Identidade visual: logo da lua, ícone, ícone adaptativo do Android e splash que segue o tema (`feat/identidade-visual`)
 - [ ] README final com prints ou GIF (`docs/readme-final`), depois da identidade visual
